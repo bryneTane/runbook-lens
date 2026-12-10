@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { durationMs, formatDuration, formatTime, formatUsd } from "../../domain/format";
-import { childTree, totalCost, type RunTree } from "../../domain/runTree";
+import type { RunTree } from "../../domain/runTree";
 import type { Attempt, Step } from "../../domain/runView";
 import { DataView } from "../../ui/DataView";
 import { KindTag } from "../../ui/KindTag";
@@ -17,14 +17,17 @@ const OUTCOME_LABELS: Record<Attempt["outcome"], string> = {
 
 /** Why a step ended as it did: each attempt, its error and cost, what the agent did, what a person decided. */
 export function StepDetail({ tree, step }: { tree: RunTree; step: Step }) {
-  const child = childTree(tree, step.childRunId);
-
   return (
     <div className={styles.detail}>
       <p className={styles.meta}>
         <StatusBadge status={step.status} /> <KindTag type={step.type} /> <code>{step.stepId}</code> ·{" "}
         {formatTime(step.startedAt)} · {formatDuration(durationMs(step.startedAt, step.endedAt))}
       </p>
+      {step.childRunId && (
+        <p>
+          <Link to={`/runs/${step.childRunId}`}>Open the child run</Link>
+        </p>
+      )}
 
       {step.human && (
         <Section title="Question to a person">
@@ -42,17 +45,6 @@ export function StepDetail({ tree, step }: { tree: RunTree; step: Step }) {
           ) : (
             <p className={styles.waiting}>Waiting for an answer.</p>
           )}
-        </Section>
-      )}
-
-      {child && (
-        <Section title="Child run">
-          <p>
-            <Link to={`/runs/${child.view.runId}`}>
-              {child.view.workflow} {child.view.version} · {child.view.runId}
-            </Link>{" "}
-            <StatusBadge status={child.view.status} /> · {formatUsd(totalCost(child).usd)}
-          </p>
         </Section>
       )}
 
