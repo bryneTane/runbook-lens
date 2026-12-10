@@ -16,24 +16,26 @@ Node ^20.19 or >=22.12, as in the starter. CI runs format, typecheck, tests and 
 ## Who it is for, and what it answers
 
 The FDE is technical but answers someone who is not. They need the answer first and the evidence one click
-away, never a raw event log. Each part of the interface answers one question:
+away, never a raw event log. The run page follows the layout of the tools they already use for traces (and of H
+Platform's own session page): a one-line header, the steps right below it, and a side panel with the run
+overview or the selected step. Each part answers one question:
 
-| Question                                                             | Where                                                                                                                                                      |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Which run should I look at? Is anything wrong behind a green status? | Run list: failed and retried steps, failed evals, cost including child runs                                                                                |
-| What happened, what did it cost, is it OK?                           | Run summary: needs attention, cost, human decision, outcome, what changed in this version                                                                  |
-| Why was this vendor flagged (or not)?                                | "Amounts that did not match": supplier vs ledger amount, % of the line and of the invoice, what the run did with it                                        |
-| What happened, in order, and what failed?                            | Step table: one row per step, attempts grouped, child runs open in place, "Failed or retried" filter with its count                                        |
-| Why did this step end like this?                                     | Step panel: each attempt with error, duration, cost and model; what the agent did; the question and decision of a human review; input and output as tables |
-| Is this version change safe?                                         | Eval banner on the run, and the Evals page comparing v7 and v8 case by case                                                                                |
+| Question                                                             | Where                                                                                                                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Which run should I look at? Is anything wrong behind a green status? | Run list: failed and retried steps, failed evals, cost including child runs                                                                                    |
+| What happened, what did it cost, is it OK?                           | Run header: status, duration, cost including child runs, failed and retried steps                                                                              |
+| Why was this vendor flagged (or not)?                                | Run overview, "Amounts that did not match": supplier vs ledger amount, share of the line and of the invoice, what the run did with it                          |
+| What happened, in order, and what failed?                            | Step table: one row per step, child runs open in place, "Failed or retried" filter with its count, failed steps first                                          |
+| Why did this step end like this?                                     | Step panel: each attempt with its error, duration, cost and model; what the agent did; the question and decision of a human review; input and output as tables |
+| Is this version change safe?                                         | A banner when the run's version failed its evals, and the Evals page comparing v7 and v8 case by case                                                          |
 
 The run, the selected step and the filter are in the URL, so the FDE can send the exact view to a colleague.
 
 ## What I prioritised, and why
 
-1. **An honest summary.** The obvious view of this data is wrong. A run's own events hold only its own cost: the
+1. **An honest header.** The obvious view of this data is wrong. A run's own events hold only its own cost: the
    scenario run costs $0.0144 alone and $0.8019 with its two child runs. The nightly sync is "completed" with 6
-   failed batches out of 300. So the summary counts what a status hides and always says what a cost includes.
+   failed batches out of 300. So the header counts what a status hides and always says what a cost includes.
 2. **The business answer, not only the technical one.** v8 changed the tolerance from 0.5% per line to 2% per
    invoice. On 7 October a 240.00 difference (19.67% of the line, 1.16% of the invoice) was accepted and posted
    without asking anyone, with every step green. The run page says so, and says that v8 failed its evals
@@ -60,6 +62,9 @@ The run, the selected step and the filter are in the URL, so the FDE can send th
   failed step.
 - The agent version also changed between v7 (3.2.1) and v8 (3.3.0), which the changelog does not mention.
 - Experiments have no date, so the interface does not claim the evals ran before v8 was used.
+- An experiment is tied to a workflow version, not to a step. Its two checks match two steps of the child run
+  `reconcile_vendor`: invoice extraction is the agent step `run_agent`, and the review flag is decided by
+  `match_invoice_lines`. That mapping is an inference, so the interface links evals to the version only.
 - Percentages use the ledger amount as their base. Invoice amounts are EUR, platform costs are USD.
 
 ## Making it live
