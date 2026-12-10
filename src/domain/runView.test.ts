@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { RunFile } from "../types/events";
-import v7 from "../../public/data/runs/run_495db021ac8d.json";
-import v7Harbourline from "../../public/data/runs/run_6c271048e40c.json";
-import nightly from "../../public/data/runs/run_029b36f1dcbb.json";
-import { buildRunView, isTroubled } from "./runView";
 
-const view = (raw: unknown) => buildRunView(raw as RunFile);
+import { buildRunView, isTroubled } from "./runView";
+import { recorded } from "./testRuns";
+
+const view = buildRunView;
+const { v7, v7Harbourline, nightly } = recorded;
 
 describe("buildRunView", () => {
   it("groups the scenario run into its steps, including child runs and the human review", () => {
