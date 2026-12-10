@@ -11,7 +11,9 @@ describe("run page", () => {
     renderAt("/runs/run_495db021ac8d", <App />);
 
     expect(await screen.findByRole("heading", { level: 1, name: "invoice_reconciliation v7" })).toBeTruthy();
-    expect(screen.getByText(/incl\. 2 child runs/)).toBeTruthy();
+    const header = screen.getByRole("banner", { name: "invoice_reconciliation v7" });
+    expect(within(header).getByText("$0.8019")).toBeTruthy();
+    expect(within(header).getByText("$0.0144 + 2 child runs")).toBeTruthy();
     const overview = screen.getByRole("complementary", { name: "Run overview" });
     const discrepancies = within(overview).getByRole("region", { name: "Amounts that did not match" });
     expect(within(discrepancies).getByText("Outside tolerance, sent for review")).toBeTruthy();
