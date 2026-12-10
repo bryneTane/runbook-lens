@@ -1,5 +1,5 @@
 import type { Cost } from "../types/events";
-import { addCost, isTroubled, type RunView } from "./runView";
+import { addCost, isTroubled, type RunView, type Step } from "./runView";
 
 /** A run with the child runs its steps started, loaded from their own files. */
 export interface RunTree {
@@ -32,4 +32,24 @@ export function attention(tree: RunTree): Attention {
     retriedSteps: steps.filter((s) => isTroubled(s) && s.status !== "failed").length,
     failedAttemptsUsd: steps.reduce((sum, s) => sum + s.failedAttemptsCostUsd, 0),
   };
+}
+
+/** The subtree of the child run a step started, if it was loaded. */
+export const childTree = (tree: RunTree, childRunId: string | null) =>
+  childRunId === null ? undefined : tree.children.find((c) => c.view.runId === childRunId);
+
+export function findRun(tree: RunTree, runId: string): RunTree | undefined {
+  if (tree.view.runId === runId) return tree;
+  for (const child of tree.children) {
+    const found = findRun(child, runId);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/** Whether a step, or anything under it when it started a child run, needs attention. */
+export function needsAttention(tree: RunTree, step: Step): boolean {
+  if (isTroubled(step)) return true;
+  const child = childTree(tree, step.childRunId);
+  return child !== undefined && child.view.steps.some((s) => needsAttention(child, s));
 }

@@ -5,8 +5,16 @@ import { fetchEvalDataset, fetchEvalExperiments, fetchRunFile, fetchRunList } fr
 
 // Recorded runs never change, so nothing is refetched. With a live backend, only finished runs would keep
 // staleTime Infinity; a running one would receive its new events through the cache (see README).
+// A missing run will not appear by asking again; a network error might.
 export const createQueryClient = () =>
-  new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: 1 } } });
+  new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: Infinity,
+        retry: (failures, error) => !(error instanceof RunNotFoundError) && failures < 1,
+      },
+    },
+  });
 
 export const runListQuery = queryOptions({
   queryKey: ["runs"],

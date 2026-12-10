@@ -1,0 +1,17 @@
+.tag {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.agent {
+  color: var(--kind-agent);
+}
+.task {
+  color: var(--kind-task);
+}
+.child_run {
+  color: var(--kind-child);
+}
+.human_review {
+  color: var(--kind-human);
+}

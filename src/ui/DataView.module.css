@@ -1,0 +1,54 @@
+.fields {
+  margin: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(120px, max-content) 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+.field dt {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.field dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.empty {
+  color: var(--text-faint);
+  font-style: italic;
+}
+.yes {
+  color: var(--ok);
+  font-weight: 600;
+}
+.no {
+  color: var(--failed);
+  font-weight: 600;
+}
+.list {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+.scroll {
+  overflow-x: auto;
+}
+.table {
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.table th,
+.table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  color: var(--text-muted);
+  font-weight: 600;
+}

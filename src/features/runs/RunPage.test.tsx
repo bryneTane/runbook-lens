@@ -1,0 +1,51 @@
+// @vitest-environment jsdom
+import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import { App } from "../../App";
+import { renderAt } from "../../test/render";
+
+describe("run page", () => {
+  it("answers why v0977 was flagged and what the run cost, from the summary down to the discrepancy", async () => {
+    const user = userEvent.setup();
+    renderAt("/runs/run_495db021ac8d", <App />);
+
+    expect(await screen.findByText("$0.8019")).toBeTruthy();
+    expect(screen.getByText(/Includes 2 child runs/)).toBeTruthy();
+    const decision = screen.getByRole("article", { name: "Human decision" });
+    expect(within(decision).getByText("post_matched_only")).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: /Show the steps of child run run_6c271048e40c/ }));
+    await user.click(screen.getByRole("button", { name: "match_invoice_lines" }));
+    const detail = screen.getByRole("complementary", { name: "match_invoice_lines" });
+    const output = within(detail).getByRole("region", { name: "Output" });
+    expect(within(output).getByText("Freight surcharge, September")).toBeTruthy();
+    expect(within(output).getByText("1180")).toBeTruthy();
+    expect(within(output).getByText("1000")).toBeTruthy();
+  });
+
+  it("filters a 301-step run down to the steps that failed or were retried", async () => {
+    const user = userEvent.setup();
+    renderAt("/runs/run_029b36f1dcbb", <App />);
+    const steps = await screen.findByRole("region", { name: "Steps" });
+    expect(within(steps).getAllByRole("row")).toHaveLength(302);
+
+    await user.click(within(steps).getByRole("button", { name: /Failed or retried/ }));
+    const rows = within(steps).getAllByRole("row").slice(1);
+    expect(rows.length).toBeLessThan(40);
+    expect(rows.filter((r) => within(r).queryByText("Failed"))).toHaveLength(6);
+  });
+
+  it("shows each attempt of a retried agent step with its error, cost and what the agent did", async () => {
+    renderAt("/runs/run_6c271048e40c?step=run_6c271048e40c:run_agent-1", <App />);
+    const detail = await screen.findByRole("complementary", { name: "run_agent" });
+    expect(within(detail).getByText("Failed, retried")).toBeTruthy();
+    expect(within(detail).getByText(/MFA code not received/)).toBeTruthy();
+    expect(within(detail).getAllByText(/\$0\.0896/).length).toBeGreaterThan(0);
+  });
+
+  it("says so when the run does not exist", async () => {
+    renderAt("/runs/run_nope", <App />);
+    expect(await screen.findByRole("alert")).toBeTruthy();
+  });
+});

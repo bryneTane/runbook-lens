@@ -1,4 +1,4 @@
-import type { Cost, RunEvent, RunFile, RunStatus, StepError, StepType } from "../types/events";
+import type { AgentRun, Cost, RunEvent, RunFile, RunStatus, StepError, StepType } from "../types/events";
 import { assertNever } from "./assertNever";
 
 /**
@@ -66,6 +66,8 @@ export interface RunView {
   steps: Step[];
   /** This run's own cost, without its child runs (they live in their own files). */
   ownCost: Cost;
+  /** The agent runs behind agent step attempts, by agentRunId. */
+  agentRuns: Record<string, AgentRun>;
 }
 
 export const zeroCost = (): Cost => ({
@@ -100,6 +102,7 @@ export function buildRunView(run: RunFile): RunView {
     error: null,
     steps: [],
     ownCost: zeroCost(),
+    agentRuns: run.agentRuns,
   };
   const steps = new Map<string, Step>();
 
