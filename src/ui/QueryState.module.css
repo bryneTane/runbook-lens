@@ -1,0 +1,10 @@
+.muted {
+  color: var(--text-muted);
+  padding: var(--space-4) 0;
+}
+.error {
+  color: var(--failed);
+  background: var(--failed-soft);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+}
