@@ -68,6 +68,25 @@ describe("run page", () => {
     expect(within(detail).getAllByText(/\$0\.0896/).length).toBeGreaterThan(0);
   });
 
+  it("opens an invoice an agent read in a modal, pointing at the line in discrepancy", async () => {
+    const user = userEvent.setup();
+    renderAt("/runs/run_6c271048e40c?step=run_6c271048e40c:run_agent-1", <App />);
+    const detail = await screen.findByRole("tabpanel", { name: "run_agent" });
+    await user.click(
+      within(within(detail).getByRole("region", { name: "Output" })).getByRole("button", { name: "View invoice" }),
+    );
+
+    const invoice = screen.getByRole("dialog", { name: "Invoice INV-HH-2609-031" });
+    const flagged = within(invoice)
+      .getByText(/Freight surcharge, September/)
+      .closest("tr")!;
+    expect(within(flagged).getByText("· in discrepancy")).toBeTruthy();
+    expect(within(flagged).getAllByText("€1,180.00")).toHaveLength(2);
+
+    await user.click(within(invoice).getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("warns that a green v8 run comes from a version that failed its evals", async () => {
     renderAt("/runs/run_fe5fca9bf5a7", <App />);
     const alert = await screen.findByRole("alert");

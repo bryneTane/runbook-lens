@@ -1,0 +1,31 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+.open {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.flag {
+  color: var(--failed);
+  font-weight: 600;
+}
+.lines {
+  width: 100%;
+}
+.lines tfoot th,
+.lines tfoot td {
+  font-weight: 600;
+  border-bottom: none;
+}
+.flagged {
+  background: var(--failed-soft);
+}
