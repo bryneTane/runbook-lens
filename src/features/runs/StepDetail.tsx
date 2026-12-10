@@ -6,7 +6,6 @@ import { DataView } from "../../ui/DataView";
 import { KindTag } from "../../ui/KindTag";
 import { Section } from "../../ui/Section";
 import { StatusBadge } from "../../ui/StatusBadge";
-import { useRunSearchParams } from "./useRunSearchParams";
 import styles from "./StepDetail.module.css";
 
 const OUTCOME_LABELS: Record<Attempt["outcome"], string> = {
@@ -18,19 +17,10 @@ const OUTCOME_LABELS: Record<Attempt["outcome"], string> = {
 
 /** Why a step ended as it did: each attempt, its error and cost, what the agent did, what a person decided. */
 export function StepDetail({ tree, step }: { tree: RunTree; step: Step }) {
-  const { select } = useRunSearchParams();
   const child = childTree(tree, step.childRunId);
 
   return (
     <div className={styles.detail}>
-      <div className={styles.head}>
-        <h2 id="panel-title" className={styles.title}>
-          {step.name}
-        </h2>
-        <button type="button" className={styles.back} onClick={() => select(null)}>
-          Run overview
-        </button>
-      </div>
       <p className={styles.meta}>
         <StatusBadge status={step.status} /> <KindTag type={step.type} /> <code>{step.stepId}</code> ·{" "}
         {formatTime(step.startedAt)} · {formatDuration(durationMs(step.startedAt, step.endedAt))}

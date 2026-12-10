@@ -1,11 +1,6 @@
 .overview {
   display: grid;
 }
-.title {
-  font-size: var(--text-md);
-  font-weight: 600;
-  padding-bottom: var(--space-3);
-}
 .list {
   margin: 0;
   padding: 0;

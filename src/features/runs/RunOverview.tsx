@@ -17,10 +17,6 @@ export function RunOverview({ tree }: { tree: RunTree }) {
 
   return (
     <div className={styles.overview}>
-      <h2 id="panel-title" className={styles.title}>
-        Run overview
-      </h2>
-
       {discrepancies.length > 0 && (
         <Section title="Amounts that did not match">
           <ul className={styles.list}>

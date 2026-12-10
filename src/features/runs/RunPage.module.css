@@ -8,22 +8,8 @@
   gap: var(--space-5);
   align-items: start;
 }
-.panel {
-  position: sticky;
-  top: var(--space-4);
-  max-height: calc(100vh - 2 * var(--space-4));
-  overflow: auto;
-  padding: var(--space-4);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
 @media (max-width: 900px) {
   .split {
     grid-template-columns: 1fr;
-  }
-  .panel {
-    position: static;
-    max-height: none;
   }
 }

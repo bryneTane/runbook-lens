@@ -14,7 +14,7 @@ describe("run page", () => {
     const header = screen.getByRole("banner", { name: "invoice_reconciliation v7" });
     expect(within(header).getByText("$0.8019")).toBeTruthy();
     expect(within(header).getByText("$0.0144 + 2 child runs")).toBeTruthy();
-    const overview = screen.getByRole("complementary", { name: "Run overview" });
+    const overview = screen.getByRole("tabpanel", { name: "Overview" });
     const discrepancies = within(overview).getByRole("region", { name: "Amounts that did not match" });
     expect(within(discrepancies).getByText("Outside tolerance, sent for review")).toBeTruthy();
     expect(within(discrepancies).getByText(/Freight surcharge, September/)).toBeTruthy();
@@ -25,11 +25,15 @@ describe("run page", () => {
 
     await user.click(screen.getByRole("button", { name: /Show the steps of child run run_6c271048e40c/ }));
     await user.click(screen.getByRole("button", { name: "match_invoice_lines" }));
-    const detail = screen.getByRole("complementary", { name: "match_invoice_lines" });
+    const detail = screen.getByRole("tabpanel", { name: "match_invoice_lines" });
     const output = within(detail).getByRole("region", { name: "Output" });
     expect(within(output).getByText("Freight surcharge, September")).toBeTruthy();
     expect(within(output).getByText("1180")).toBeTruthy();
     expect(within(output).getByText("1000")).toBeTruthy();
+
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("tabpanel", { name: "Overview" })).toBeTruthy();
+    expect(screen.queryByRole("tab", { name: "match_invoice_lines" })).toBeNull();
   });
 
   it("filters a 301-step run down to the steps that failed or were retried", async () => {
@@ -58,7 +62,7 @@ describe("run page", () => {
 
   it("shows each attempt of a retried agent step with its error, cost and what the agent did", async () => {
     renderAt("/runs/run_6c271048e40c?step=run_6c271048e40c:run_agent-1", <App />);
-    const detail = await screen.findByRole("complementary", { name: "run_agent" });
+    const detail = await screen.findByRole("tabpanel", { name: "run_agent" });
     expect(within(detail).getByText("Failed, retried")).toBeTruthy();
     expect(within(detail).getByText(/MFA code not received/)).toBeTruthy();
     expect(within(detail).getAllByText(/\$0\.0896/).length).toBeGreaterThan(0);
