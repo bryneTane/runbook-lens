@@ -1,116 +1,96 @@
-# Inspecting agent workflow runs (front-end take-home)
+# Runbook Lens
 
-**Time limit: about 2 hours.** Please don't go over. If you do, tell us in your README.
+An interface for a Forward Deployed Engineer who has to answer a client about a recorded workflow run:
+"Why was vendor v0977 flagged for review? And what did this run cost us?"
 
-This stage is a take-home exercise followed by a 45-minute conversation with Abai, who leads the H Platform. We've deliberately given you more than fits in 2 hours, and choosing what to build is part of the exercise. You get a small React and TypeScript starter with recorded data from our platform; there's no backend to set up. Use AI tools and libraries the way you would at work. We're most interested in how you work out who the user is and what they need, what you choose to build for them, and how you explain your trade-offs. In the conversation you'll walk us through your work using your own interface.
+Live: https://runbook-lens.vercel.app. The original brief and data notes are in the first commit.
 
-## About the product
-
-H Platform is where engineers build, deploy and watch long-running agent workflows. One run can call AI agents that operate a computer (logging into supplier portals, reading invoices), start child workflows, wait on timers, retry failed steps and pause for a human decision.
-
-## Who you're building for
-
-A Forward Deployed Engineer (FDE), or a customer's own engineer, who built a workflow for a client and keeps it running. They're technical and know what a retry is, but they don't want to read raw event history. They mostly use the platform to start runs, watch them, and work out what went wrong.
-
-## A typical moment
-
-`invoice_reconciliation` has just run for a client's finance team. The finance lead messages the FDE: *"Why was vendor v0977 flagged for review? And what did this run cost us?"* The FDE opens the run to answer.
-
-## What FDEs tell us they need
-
-- Inspect a run: what happened, in what order, and what is happening now.
-- Look into failures and retries: what failed, why, and how many attempts it took.
-- See the detail of every step: status, duration, attempts, inputs and outputs, failure reason.
-- Explain to a client what a run, or part of it, cost.
-- Make changes reliably by checking eval results.
-- Get into child workflows and the agent runs behind a step.
-- Find the few failures in a large run with hundreds of steps.
-
-That's more than fits in 2 hours, on purpose. **Pick what matters most for this user, build that well, and tell us why.**
-
-## Your task
-
-Build an interface on the recorded runs in this starter that helps the FDE answer questions like the ones above. **You don't have to build a graph; pick whatever view answers these questions best.** The data is static: there's no backend, and nothing needs to update live.
-
-## What to send us
-
-1. Your working UI (repo link or zip), with instructions to run it.
-2. A short README (a page is plenty) covering:
-   - which user needs you prioritised, and why;
-   - what you left out on purpose;
-   - how you'd make it live with a real backend, and when updates would stop;
-   - what you'd do next with more time.
-
-## What we look for
-
-Mostly, that you understood the user, made sensible choices about what to build, and that it's clear which question each part of your UI answers. Clean React and TypeScript helps, but clear and correct beats polished. In the 45-minute review you'll use your own UI to answer a few questions as if we were the FDE or their client, then we'll talk through your decisions and how it'd be extended to suit a live backend.
-
-## Practical notes
-
-- Use React and TypeScript, starting from this starter. Restructure it however you like.
-- Use any libraries or AI tools you'd use at work (including a test runner), and be ready to say why.
-- Make reasonable assumptions about the user and write them in your README rather than waiting for answers. You're welcome to email questions too.
-
----
-
-## Running it
-
-Requires Node.js 20.19+ or 22.12+.
-
-```bash
+```sh
 npm install
 npm run dev        # http://localhost:5173
-npm run typecheck  # tsc --noEmit
-npm run build      # typecheck + production build
+npm test           # domain tests on the recorded runs, component tests with Testing Library
 ```
 
-The starter is a deliberately bare placeholder: a run picker and the raw event list for the selected run (`src/App.tsx`). Data loading is in `src/api.ts`, and types for every file are in `src/types/`.
+Node ^20.19 or >=22.12, as in the starter. CI runs format, typecheck, tests and build on every push.
 
-## The data
+## Who it is for, and what it answers
 
-Everything is static JSON under `public/data/`, served at `/data/...`. Treat these files as what the backend returns; anything after that is yours. The file types are in `src/types/events.ts` and `src/types/evals.ts`.
+The FDE is technical but answers someone who is not. They need the answer first and the evidence one click
+away, never a raw event log. Each part of the interface answers one question:
 
-```
-public/data/
-  runs.json              the run list: one entry per run, including child runs
-  runs/<runId>.json      one run: its event log, plus details of the agent runs it used
-  evals/dataset.json     frozen invoice cases with inputs and expected review decisions
-  evals/experiments.json recorded experiment results for two workflow versions on those cases
-```
+| Question                                                             | Where                                                                                                                                                      |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Which run should I look at? Is anything wrong behind a green status? | Run list: failed and retried steps, failed evals, cost including child runs                                                                                |
+| What happened, what did it cost, is it OK?                           | Run summary: needs attention, cost, human decision, outcome, what changed in this version                                                                  |
+| Why was this vendor flagged (or not)?                                | "Amounts that did not match": supplier vs ledger amount, % of the line and of the invoice, what the run did with it                                        |
+| What happened, in order, and what failed?                            | Step table: one row per step, attempts grouped, child runs open in place, "Failed or retried" filter with its count                                        |
+| Why did this step end like this?                                     | Step panel: each attempt with error, duration, cost and model; what the agent did; the question and decision of a human review; input and output as tables |
+| Is this version change safe?                                         | Eval banner on the run, and the Evals page comparing v7 and v8 case by case                                                                                |
 
-There are 7 runs for one client (`brightwater`):
+The run, the selected step and the filter are in the URL, so the FDE can send the exact view to a colleague.
 
-- `invoice_reconciliation` v7 on 6 Oct, with two `reconcile_vendor` child runs (the scenario above);
-- `invoice_reconciliation` v8 on 7 Oct, the next version of the same workflow, with its two child runs;
-- `nightly_ledger_sync` v3 on 6 Oct, a large run with 300 steps.
+## What I prioritised, and why
 
-Each run file has `runId`, `workflow`, `version`, `parentRunId`, `events` (in time order) and `agentRuns`. An event looks like this:
+1. **An honest summary.** The obvious view of this data is wrong. A run's own events hold only its own cost: the
+   scenario run costs $0.0144 alone and $0.8019 with its two child runs. The nightly sync is "completed" with 6
+   failed batches out of 300. So the summary counts what a status hides and always says what a cost includes.
+2. **The business answer, not only the technical one.** v8 changed the tolerance from 0.5% per line to 2% per
+   invoice. On 7 October a 240.00 difference (19.67% of the line, 1.16% of the invoice) was accepted and posted
+   without asking anyone, with every step green. The run page says so, and says that v8 failed its evals
+   (discrepancy_recall 0, needs 1) on exactly these invoices.
+3. **Steps, not events.** One pure fold (`src/domain/runView.ts`) groups events per step and attempt. It handles
+   interleaved concurrent steps and steps that start without `step_started` (child runs, human reviews). Finding
+   the 6 failures among 672 events is one click.
+4. **Why, per attempt.** Retries are separate attempts with their own error and cost, because failed attempts are
+   paid for. A step that failed with the same error on every attempt says that retrying did not help.
 
-```json
-{
-  "id": 3,
-  "runId": "run_6c271048e40c",
-  "timestamp": "2026-10-06T06:02:30.064Z",
-  "type": "step_attempt_failed",
-  "stepId": "run_agent-1",
-  "stepName": "run_agent",
-  "stepType": "agent",
-  "attempt": 1,
-  "error": { "type": "AgentRunFailed", "message": "Agent run ar_2b2ad8402af5 failed: MFA code not received within 120s; portal login not completed" },
-  "willRetry": true,
-  "retryInSeconds": 5,
-  "cost": { "usd": 0.089647, "breakdown": { "inference": 0.035946, "environment": 0.044303, "proxy": 0.009398, "thirdPartyApi": 0 } },
-  "tokens": { "input": 41656, "output": 819 },
-  "model": "agent-model-standard",
-  "agentRunId": "ar_2b2ad8402af5"
-}
-```
+## Left out on purpose
 
-Event types: `run_started`, `step_started`, `step_attempt_failed`, `step_completed`, `step_failed`, `child_run_started`, `child_run_completed`, `waiting_for_human`, `human_decision` and `run_completed`. A few things worth knowing:
+- A graph of the workflow: these runs are linear with a few branches, and a nested table reads better.
+- Live updates (designed below), search across runs, run list filters, export, annotations.
+- Virtualizing the step table: 301 rows render without trouble. Past a few thousand I would virtualize.
+- Runtime validation of the JSON. The types in `src/types` are the backend contract, and the data enters through
+  one cast in `src/api/client.ts`. With a real backend I would validate there.
+- Cost per category (inference, environment, proxy, third-party API) is computed but only totals are shown.
 
-- Events about a step share its `stepId`. Every attempt has its own `step_started` and ends with `step_attempt_failed` (it will be retried), `step_completed` or `step_failed` (it gave up).
-- Cost, tokens and the agent run are reported on the event that ends each attempt. Prices are illustrative.
-- `stepType` is `agent` (a computer-use agent, e.g. logging into a supplier portal), `task`, `child_run` or `human_review`. For agent steps, `agentRuns[agentRunId]` has what the agent did.
-- A child run is a run of its own, in its own file. Its `parentRunId` points back to the parent, and the parent's `child_run_started` event gives its `childRunId`. A run's events only cover its own steps, not its children's.
-- The version's changelog, when recorded, is on `run_started`.
-- Experiments reference a frozen dataset by `datasetId` and `datasetVersion`. Join results to invoices by `caseId`. Each result includes the actual extraction, review decision, check results and simulated cost. The supplier invoice snapshot supplies the reference for extraction accuracy.
+## Data details worth knowing
+
+- `error.retryable` is not reliable: PeriodLocked is marked retryable and was retried 3 times for nothing. The
+  cause is in the input (`postingPeriod` 2026-09 in a sync of October entries), so the input opens next to a
+  failed step.
+- The agent version also changed between v7 (3.2.1) and v8 (3.3.0), which the changelog does not mention.
+- Experiments have no date, so the interface does not claim the evals ran before v8 was used.
+- Percentages use the ledger amount as their base. Invoice amounts are EUR, platform costs are USD.
+
+## Making it live
+
+- **Transport.** Load a snapshot of the run's events, then subscribe to new events after the last event id with
+  Server-Sent Events, resuming with `Last-Event-ID` after a reconnection. Event ids are sequential per run, so a
+  gap can be detected and refetched.
+- **State.** New events are appended to the run's events in the TanStack Query cache (`setQueryData`) and folded
+  by the same `buildRunView`, so every view of that run updates. A child run gets its own subscription when its
+  `child_run_started` arrives.
+- **When updates stop.** A run's stream closes at `run_completed` or `run_failed`. The view stops listening once
+  the run and all its descendants have ended, and from then on the run stays cached (`staleTime: Infinity`). A
+  run waiting for a person is still open but quiet: show the deadline and what happens on timeout. A heartbeat
+  lets the interface say "no news for 2 minutes" instead of looking stuck.
+- **Scale.** Counts such as failed steps and total cost should come from the backend in the run list, instead of
+  the client loading every run file as it does here.
+
+## Next, with more time
+
+1. Search across runs ("v0977", an invoice number), so the FDE lands on the run that holds the answer.
+2. A cost breakdown by category and by step, for the "why so expensive" follow-up.
+3. Flag discrepancies that a new version treats differently, by replaying the previous version's rule.
+4. A plain-language summary of one run that the FDE can send to the client.
+
+## Stack
+
+React 19, Vite and TypeScript from the starter (strict, plus `noUncheckedIndexedAccess`). TanStack Query for
+loading and caching, because that is where a live stream would write. React Router for state in the URL. CSS
+Modules with light and dark tokens, no UI library. Vitest and Testing Library. Every dependency supports the
+starter's Node versions.
+
+## Time
+
+First commit at 16:43 (the starter as received). The git log shows when each part was done.
