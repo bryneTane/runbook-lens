@@ -37,6 +37,7 @@ describe("run page", () => {
     const rows = within(steps).getAllByRole("row").slice(1);
     expect(rows.length).toBeLessThan(40);
     expect(rows.filter((r) => within(r).queryByText("Failed"))).toHaveLength(6);
+    expect(within(rows[0]!).getByText("Failed")).toBeTruthy();
   });
 
   it("shows each attempt of a retried agent step with its error, cost and what the agent did", async () => {

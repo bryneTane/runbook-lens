@@ -56,7 +56,12 @@ export function StepTable({ tree }: { tree: RunTree }) {
 }
 
 function StepRows({ tree, depth, onlyAttention }: { tree: RunTree; depth: number; onlyAttention: boolean }) {
-  const steps = onlyAttention ? tree.view.steps.filter((s) => needsAttention(tree, s)) : tree.view.steps;
+  // When filtering, failed steps come first: they are what is left to fix; retried ones recovered on their own.
+  const steps = onlyAttention
+    ? tree.view.steps
+        .filter((s) => needsAttention(tree, s))
+        .sort((a, b) => Number(b.status === "failed") - Number(a.status === "failed"))
+    : tree.view.steps;
   return steps.map((step) => (
     <StepRow key={step.stepId} tree={tree} step={step} depth={depth} onlyAttention={onlyAttention} />
   ));
@@ -100,6 +105,7 @@ function StepRow({
               {step.name}
             </button>
             <KindTag type={step.type} />
+            {step.stepId !== step.name && <code className={styles.stepId}>{step.stepId}</code>}
           </div>
           {step.error && step.status !== "completed" && (
             <div className={styles.error}>

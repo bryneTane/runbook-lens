@@ -92,3 +92,7 @@
 .empty {
   color: var(--text-muted);
 }
+.stepId {
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
