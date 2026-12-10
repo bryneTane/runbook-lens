@@ -1,0 +1,472 @@
+{
+ "runId": "run_6c271048e40c",
+ "workflow": "reconcile_vendor",
+ "version": "v7",
+ "parentRunId": "run_495db021ac8d",
+ "events": [
+  {
+   "id": 1,
+   "runId": "run_6c271048e40c",
+   "timestamp": "2026-10-06T06:00:02.237Z",
+   "type": "run_started",
+   "workflow": "reconcile_vendor",
+   "version": "v7",
+   "parentRunId": "run_495db021ac8d",
+   "parentStepId": "reconcile_vendor-2",
+   "input": {
+    "client": "brightwater",
+    "vendorId": "v0977",
+    "vendorName": "Harbourline Haulage BV",
+    "ledgerInvoices": [
+     {
+      "invoiceNumber": "INV-HH-2609-031",
+      "vendorId": "v0977",
+      "issueDate": "2026-09-30",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Linehaul Felixstowe to Manchester, 6 loads",
+        "quantity": 6,
+        "unitPrice": 1633.33,
+        "amount": 9800.0
+       },
+       {
+        "line": 2,
+        "description": "Port handling, Felixstowe",
+        "quantity": 1,
+        "unitPrice": 2640.0,
+        "amount": 2640.0
+       },
+       {
+        "line": 3,
+        "description": "Customs clearance",
+        "quantity": 1,
+        "unitPrice": 1850.0,
+        "amount": 1850.0
+       },
+       {
+        "line": 4,
+        "description": "Freight surcharge, September",
+        "quantity": 1,
+        "unitPrice": 1000.0,
+        "amount": 1000.0
+       },
+       {
+        "line": 5,
+        "description": "Pallet storage, 12 days",
+        "quantity": 12,
+        "unitPrice": 62.0,
+        "amount": 744.0
+       },
+       {
+        "line": 6,
+        "description": "Tail-lift delivery",
+        "quantity": 1,
+        "unitPrice": 185.0,
+        "amount": 185.0
+       }
+      ],
+      "total": 16219.0
+     }
+    ],
+    "tolerance": {
+     "mode": "line",
+     "pct": 0.5
+    }
+   }
+  },
+  {
+   "id": 2,
+   "runId": "run_6c271048e40c",
+   "timestamp": "2026-10-06T06:00:02.386Z",
+   "type": "step_started",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "input": {
+    "agent": "supplier-portal-reader",
+    "agentVersion": "3.2.1",
+    "environment": "web-browser",
+    "task": "Sign in to the Harbourline Haulage BV supplier portal, open invoice INV-HH-2609-031 and extract every line (description, quantity, unit price, amount) and the total.",
+    "vendorId": "v0977",
+    "invoiceNumber": "INV-HH-2609-031",
+    "outputSchema": "PortalInvoice@2"
+   }
+  },
+  {
+   "id": 3,
+   "runId": "run_6c271048e40c",
+   "timestamp": "2026-10-06T06:02:30.064Z",
+   "type": "step_attempt_failed",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "error": {
+    "type": "AgentRunFailed",
+    "message": "Agent run ar_2b2ad8402af5 failed: MFA code not received within 120s; portal login not completed"
+   },
+   "willRetry": true,
+   "retryInSeconds": 5,
+   "cost": {
+    "usd": 0.089647,
+    "breakdown": {
+     "inference": 0.035946,
+     "environment": 0.044303,
+     "proxy": 0.009398,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 41656,
+    "output": 819
+   },
+   "model": "agent-model-standard",
+   "agentRunId": "ar_2b2ad8402af5"
+  },
+  {
+   "id": 4,
+   "runId": "run_6c271048e40c",
+   "timestamp": "2026-10-06T06:02:35.069Z",
+   "type": "step_started",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 2,
+   "input": {
+    "agent": "supplier-portal-reader",
+    "agentVersion": "3.2.1",
+    "environment": "web-browser",
+    "task": "Sign in to the Harbourline Haulage BV supplier portal, open invoice INV-HH-2609-031 and extract every line (description, quantity, unit price, amount) and the total.",
+    "vendorId": "v0977",
+    "invoiceNumber": "INV-HH-2609-031",
+    "outputSchema": "PortalInvoice@2"
+   }
+  },
+  {
+   "id": 5,
+   "runId": "run_6c271048e40c",
+   "timestamp": "2026-10-06T06:04:02.904Z",
+   "type": "step_completed",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 2,
+   "output": {
+    "invoice": {
+     "invoiceNumber": "INV-HH-2609-031",
+     "vendorId": "v0977",
+     "issueDate": "2026-09-30",
+     "currency": "EUR",
+     "lines": [
+      {
+       "line": 1,
+       "description": "Linehaul Felixstowe to Manchester, 6 loads",
+       "quantity": 6,
+       "unitPrice": 1633.33,
+       "amount": 9800.0
+      },
+      {
+       "line": 2,
+       "description": "Port handling, Felixstowe",
+       "quantity": 1,
+       "unitPrice": 2640.0,
+       "amount": 2640.0
+      },
+      {
+       "line": 3,
+       "description": "Customs clearance",
+       "quantity": 1,
+       "unitPrice": 1850.0,
+       "amount": 1850.0
+      },
+      {
+       "line": 4,
+       "description": "Freight surcharge, September",
+       "quantity": 1,
+       "unitPrice": 1180.0,
+       "amount": 1180.0
+      },
+      {
+       "line": 5,
+       "description": "Pallet storage, 12 days",
+       "quantity": 12,
+       "unitPrice": 62.0,
+       "amount": 744.0
+      },
+      {
+       "line": 6,
+       "description": "Tail-lift delivery",
+       "quantity": 1,
+       "unitPrice": 185.0,
+       "amount": 185.0
+      }
+     ],
+     "total": 16399.0
+    },
+    "source": "INV-HH-2609-031.pdf"
+   },
+   "cost": {
+    "usd": 0.22893,
+    "breakdown": {
+     "inference": 0.163608,
+     "environment": 0.02635,
+     "proxy": 0.038972,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 188066,
+    "output": 4111
+   },
+   "model": "agent-model-standard",
+   "agentRunId": "ar_1c62769de655"
+  },
+  {
+   "id": 6,
+   "runId": "run_6c271048e40c",
+   "timestamp": "2026-10-06T06:04:03.006Z",
+   "type": "step_started",
+   "stepId": "match_invoice_lines-1",
+   "stepName": "match_invoice_lines",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "vendorId": "v0977",
+    "ledgerInvoices": [
+     "INV-HH-2609-031"
+    ],
+    "portalInvoices": [
+     {
+      "invoiceNumber": "INV-HH-2609-031",
+      "vendorId": "v0977",
+      "issueDate": "2026-09-30",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Linehaul Felixstowe to Manchester, 6 loads",
+        "quantity": 6,
+        "unitPrice": 1633.33,
+        "amount": 9800.0
+       },
+       {
+        "line": 2,
+        "description": "Port handling, Felixstowe",
+        "quantity": 1,
+        "unitPrice": 2640.0,
+        "amount": 2640.0
+       },
+       {
+        "line": 3,
+        "description": "Customs clearance",
+        "quantity": 1,
+        "unitPrice": 1850.0,
+        "amount": 1850.0
+       },
+       {
+        "line": 4,
+        "description": "Freight surcharge, September",
+        "quantity": 1,
+        "unitPrice": 1180.0,
+        "amount": 1180.0
+       },
+       {
+        "line": 5,
+        "description": "Pallet storage, 12 days",
+        "quantity": 12,
+        "unitPrice": 62.0,
+        "amount": 744.0
+       },
+       {
+        "line": 6,
+        "description": "Tail-lift delivery",
+        "quantity": 1,
+        "unitPrice": 185.0,
+        "amount": 185.0
+       }
+      ],
+      "total": 16399.0
+     }
+    ],
+    "tolerance": {
+     "mode": "line",
+     "pct": 0.5
+    }
+   }
+  },
+  {
+   "id": 7,
+   "runId": "run_6c271048e40c",
+   "timestamp": "2026-10-06T06:04:10.981Z",
+   "type": "step_completed",
+   "stepId": "match_invoice_lines-1",
+   "stepName": "match_invoice_lines",
+   "stepType": "task",
+   "attempt": 1,
+   "output": {
+    "vendorId": "v0977",
+    "matched": 5,
+    "mismatched": 1,
+    "discrepancies": [
+     {
+      "invoiceNumber": "INV-HH-2609-031",
+      "line": 4,
+      "description": "Freight surcharge, September",
+      "portalAmount": 1180.0,
+      "ledgerAmount": 1000.0,
+      "difference": 180.0,
+      "differencePct": 18.0,
+      "invoiceDifferencePct": 1.11,
+      "withinTolerance": false
+     }
+    ],
+    "status": "needs_review"
+   },
+   "cost": {
+    "usd": 0.015426,
+    "breakdown": {
+     "inference": 0.015426,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 14150,
+    "output": 1283
+   },
+   "model": "llm-model-small"
+  },
+  {
+   "id": 8,
+   "runId": "run_6c271048e40c",
+   "timestamp": "2026-10-06T06:04:11.084Z",
+   "type": "run_completed",
+   "status": "completed",
+   "output": {
+    "vendorId": "v0977",
+    "status": "needs_review",
+    "invoices": [
+     "INV-HH-2609-031"
+    ],
+    "matched": 5,
+    "mismatched": 1
+   }
+  }
+ ],
+ "agentRuns": {
+  "ar_2b2ad8402af5": {
+   "agentRunId": "ar_2b2ad8402af5",
+   "url": "/agent-runs/ar_2b2ad8402af5",
+   "agent": "supplier-portal-reader",
+   "agentVersion": "3.2.1",
+   "environment": "web-browser",
+   "status": "failed",
+   "startedAt": "2026-10-06T06:00:02.386Z",
+   "endedAt": "2026-10-06T06:02:30.064Z",
+   "stepCount": 5,
+   "actions": [
+    {
+     "at": "2026-10-06T06:00:02.386Z",
+     "action": "open_url",
+     "detail": "https://portal.harbourline.example/login"
+    },
+    {
+     "at": "2026-10-06T06:00:11.762Z",
+     "action": "type",
+     "detail": "Username and password from vault entry v0977-portal"
+    },
+    {
+     "at": "2026-10-06T06:00:21.470Z",
+     "action": "observe",
+     "detail": "MFA prompt: 'Enter the 6-digit code sent to ap@brightwater.example'"
+    },
+    {
+     "at": "2026-10-06T06:00:26.120Z",
+     "action": "wait",
+     "detail": "Waiting for MFA code from mailbox connector"
+    },
+    {
+     "at": "2026-10-06T06:02:28.399Z",
+     "action": "error",
+     "detail": "No MFA code received within 120 s; login not completed"
+    }
+   ],
+   "output": null,
+   "error": "Agent run ar_2b2ad8402af5 failed: MFA code not received within 120s; portal login not completed",
+   "runId": "run_6c271048e40c",
+   "stepId": "run_agent-1",
+   "attempt": 1
+  },
+  "ar_1c62769de655": {
+   "agentRunId": "ar_1c62769de655",
+   "url": "/agent-runs/ar_1c62769de655",
+   "agent": "supplier-portal-reader",
+   "agentVersion": "3.2.1",
+   "environment": "web-browser",
+   "status": "completed",
+   "startedAt": "2026-10-06T06:02:35.069Z",
+   "endedAt": "2026-10-06T06:04:02.904Z",
+   "stepCount": 9,
+   "actions": [
+    {
+     "at": "2026-10-06T06:02:35.069Z",
+     "action": "open_url",
+     "detail": "https://portal.harbourline.example/login"
+    },
+    {
+     "at": "2026-10-06T06:02:43.663Z",
+     "action": "type",
+     "detail": "Username and password from vault entry v0977-portal"
+    },
+    {
+     "at": "2026-10-06T06:02:54.734Z",
+     "action": "observe",
+     "detail": "MFA prompt; code retrieved from mailbox connector"
+    },
+    {
+     "at": "2026-10-06T06:03:10.466Z",
+     "action": "type",
+     "detail": "MFA code entered; signed in"
+    },
+    {
+     "at": "2026-10-06T06:03:16.758Z",
+     "action": "click",
+     "detail": "Invoices > September 2026"
+    },
+    {
+     "at": "2026-10-06T06:03:26.520Z",
+     "action": "click",
+     "detail": "Open INV-HH-2609-031"
+    },
+    {
+     "at": "2026-10-06T06:03:35.694Z",
+     "action": "download",
+     "detail": "INV-HH-2609-031.pdf"
+    },
+    {
+     "at": "2026-10-06T06:03:42.018Z",
+     "action": "extract",
+     "detail": "Read 6 lines, invoice total 16399.00 EUR"
+    },
+    {
+     "at": "2026-10-06T06:04:00.218Z",
+     "action": "finish",
+     "detail": "Returned structured invoice"
+    }
+   ],
+   "output": {
+    "invoiceNumber": "INV-HH-2609-031",
+    "total": 16399.0,
+    "lineCount": 6
+   },
+   "error": null,
+   "runId": "run_6c271048e40c",
+   "stepId": "run_agent-1",
+   "attempt": 2
+  }
+ }
+}

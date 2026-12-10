@@ -1,0 +1,782 @@
+{
+ "experiments": [
+  {
+   "experimentId": "invoice-recon-955c4f7fe7f05314-v7",
+   "datasetId": "invoice-recon-quality",
+   "datasetVersion": "955c4f7fe7f05314",
+   "workflow": "invoice_reconciliation",
+   "workflowVersion": "v7",
+   "status": "completed",
+   "passed": true,
+   "metrics": [
+    {
+     "name": "line_extraction_accuracy",
+     "value": 1.0,
+     "threshold": 0.98,
+     "passed": true
+    },
+    {
+     "name": "discrepancy_recall",
+     "value": 1.0,
+     "threshold": 1.0,
+     "passed": true
+    },
+    {
+     "name": "false_flag_rate",
+     "value": 0.0,
+     "threshold": 0.0,
+     "passed": true
+    }
+   ],
+   "results": [
+    {
+     "caseId": "INV-CO-20931",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-CO-20931",
+       "vendorId": "v0412",
+       "issueDate": "2026-09-28",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Desk chair, mesh, task",
+         "quantity": 5,
+         "unitPrice": 21.42,
+         "amount": 107.1
+        },
+        {
+         "line": 2,
+         "description": "Shredder bags (roll of 50)",
+         "quantity": 20,
+         "unitPrice": 12.15,
+         "amount": 243.0
+        },
+        {
+         "line": 3,
+         "description": "Whiteboard markers (pack of 12)",
+         "quantity": 2,
+         "unitPrice": 100.72,
+         "amount": 201.44
+        },
+        {
+         "line": 4,
+         "description": "Lever arch files (pack of 10)",
+         "quantity": 2,
+         "unitPrice": 28.84,
+         "amount": 57.68
+        },
+        {
+         "line": 5,
+         "description": "Ergonomic footrest",
+         "quantity": 6,
+         "unitPrice": 20.75,
+         "amount": 124.5
+        },
+        {
+         "line": 6,
+         "description": "A4 copier paper, 80gsm (box of 5 reams)",
+         "quantity": 20,
+         "unitPrice": 35.0,
+         "amount": 700.0
+        },
+        {
+         "line": 7,
+         "description": "Desk lamp, LED",
+         "quantity": 10,
+         "unitPrice": 34.86,
+         "amount": 348.6
+        }
+       ],
+       "total": 1782.32
+      },
+      "needsReview": false
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 29,
+       "fieldsTotal": 29,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": false,
+       "actualFlag": false,
+       "passed": true
+      }
+     },
+     "costUsd": 0.240099
+    },
+    {
+     "caseId": "INV-CO-20944",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-CO-20944",
+       "vendorId": "v0412",
+       "issueDate": "2026-09-30",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Desk lamp, LED",
+         "quantity": 12,
+         "unitPrice": 100.98,
+         "amount": 1211.76
+        },
+        {
+         "line": 2,
+         "description": "Desk chair, mesh, task",
+         "quantity": 10,
+         "unitPrice": 96.3,
+         "amount": 963.0
+        },
+        {
+         "line": 3,
+         "description": "Monitor arm, dual",
+         "quantity": 10,
+         "unitPrice": 82.88,
+         "amount": 828.8
+        },
+        {
+         "line": 4,
+         "description": "Archive boxes (pack of 10)",
+         "quantity": 6,
+         "unitPrice": 43.89,
+         "amount": 263.34
+        },
+        {
+         "line": 5,
+         "description": "Hand sanitiser refill, 5L",
+         "quantity": 4,
+         "unitPrice": 81.13,
+         "amount": 324.52
+        },
+        {
+         "line": 6,
+         "description": "Printer maintenance visit",
+         "quantity": 4,
+         "unitPrice": 79.28,
+         "amount": 317.12
+        },
+        {
+         "line": 7,
+         "description": "Label printer tape, 24mm",
+         "quantity": 1,
+         "unitPrice": 21.63,
+         "amount": 21.63
+        }
+       ],
+       "total": 3930.17
+      },
+      "needsReview": false
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 29,
+       "fieldsTotal": 29,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": false,
+       "actualFlag": false,
+       "passed": true
+      }
+     },
+     "costUsd": 0.227781
+    },
+    {
+     "caseId": "INV-CO-21002",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-CO-21002",
+       "vendorId": "v0412",
+       "issueDate": "2026-10-03",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Toner cartridge, black, HL-L8360",
+         "quantity": 6,
+         "unitPrice": 93.63,
+         "amount": 561.78
+        },
+        {
+         "line": 2,
+         "description": "Shredder bags (roll of 50)",
+         "quantity": 1,
+         "unitPrice": 49.66,
+         "amount": 49.66
+        },
+        {
+         "line": 3,
+         "description": "Whiteboard markers (pack of 12)",
+         "quantity": 6,
+         "unitPrice": 56.12,
+         "amount": 336.72
+        },
+        {
+         "line": 4,
+         "description": "Label printer tape, 24mm",
+         "quantity": 10,
+         "unitPrice": 22.97,
+         "amount": 229.7
+        },
+        {
+         "line": 5,
+         "description": "A4 copier paper, 80gsm (box of 5 reams)",
+         "quantity": 1,
+         "unitPrice": 130.41,
+         "amount": 130.41
+        },
+        {
+         "line": 6,
+         "description": "Printer maintenance visit",
+         "quantity": 1,
+         "unitPrice": 89.36,
+         "amount": 89.36
+        }
+       ],
+       "total": 1397.63
+      },
+      "needsReview": false
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 25,
+       "fieldsTotal": 25,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": false,
+       "actualFlag": false,
+       "passed": true
+      }
+     },
+     "costUsd": 0.243932
+    },
+    {
+     "caseId": "INV-HH-2609-031",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-HH-2609-031",
+       "vendorId": "v0977",
+       "issueDate": "2026-09-30",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Linehaul Felixstowe to Manchester, 6 loads",
+         "quantity": 6,
+         "unitPrice": 1633.33,
+         "amount": 9800.0
+        },
+        {
+         "line": 2,
+         "description": "Port handling, Felixstowe",
+         "quantity": 1,
+         "unitPrice": 2640.0,
+         "amount": 2640.0
+        },
+        {
+         "line": 3,
+         "description": "Customs clearance",
+         "quantity": 1,
+         "unitPrice": 1850.0,
+         "amount": 1850.0
+        },
+        {
+         "line": 4,
+         "description": "Freight surcharge, September",
+         "quantity": 1,
+         "unitPrice": 1180.0,
+         "amount": 1180.0
+        },
+        {
+         "line": 5,
+         "description": "Pallet storage, 12 days",
+         "quantity": 12,
+         "unitPrice": 62.0,
+         "amount": 744.0
+        },
+        {
+         "line": 6,
+         "description": "Tail-lift delivery",
+         "quantity": 1,
+         "unitPrice": 185.0,
+         "amount": 185.0
+        }
+       ],
+       "total": 16399.0
+      },
+      "needsReview": true
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 25,
+       "fieldsTotal": 25,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": true,
+       "actualFlag": true,
+       "passed": true
+      }
+     },
+     "costUsd": 0.233249
+    },
+    {
+     "caseId": "INV-HH-2610-004",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-HH-2610-004",
+       "vendorId": "v0977",
+       "issueDate": "2026-10-03",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Linehaul Rotterdam to Leeds, 8 loads",
+         "quantity": 8,
+         "unitPrice": 1775.0,
+         "amount": 14200.0
+        },
+        {
+         "line": 2,
+         "description": "Fuel surcharge",
+         "quantity": 1,
+         "unitPrice": 1460.0,
+         "amount": 1460.0
+        },
+        {
+         "line": 3,
+         "description": "Port handling, Rotterdam",
+         "quantity": 1,
+         "unitPrice": 3150.0,
+         "amount": 3150.0
+        },
+        {
+         "line": 4,
+         "description": "Customs clearance",
+         "quantity": 1,
+         "unitPrice": 1850.0,
+         "amount": 1850.0
+        },
+        {
+         "line": 5,
+         "description": "Waiting time, 3 h",
+         "quantity": 3,
+         "unitPrice": 90.0,
+         "amount": 270.0
+        }
+       ],
+       "total": 20930.0
+      },
+      "needsReview": true
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 21,
+       "fieldsTotal": 21,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": true,
+       "actualFlag": true,
+       "passed": true
+      }
+     },
+     "costUsd": 0.238352
+    }
+   ],
+   "totalCostUsd": 1.183413
+  },
+  {
+   "experimentId": "invoice-recon-955c4f7fe7f05314-v8",
+   "datasetId": "invoice-recon-quality",
+   "datasetVersion": "955c4f7fe7f05314",
+   "workflow": "invoice_reconciliation",
+   "workflowVersion": "v8",
+   "status": "completed",
+   "passed": false,
+   "metrics": [
+    {
+     "name": "line_extraction_accuracy",
+     "value": 1.0,
+     "threshold": 0.98,
+     "passed": true
+    },
+    {
+     "name": "discrepancy_recall",
+     "value": 0.0,
+     "threshold": 1.0,
+     "passed": false
+    },
+    {
+     "name": "false_flag_rate",
+     "value": 0.0,
+     "threshold": 0.0,
+     "passed": true
+    }
+   ],
+   "results": [
+    {
+     "caseId": "INV-CO-20931",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-CO-20931",
+       "vendorId": "v0412",
+       "issueDate": "2026-09-28",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Desk chair, mesh, task",
+         "quantity": 5,
+         "unitPrice": 21.42,
+         "amount": 107.1
+        },
+        {
+         "line": 2,
+         "description": "Shredder bags (roll of 50)",
+         "quantity": 20,
+         "unitPrice": 12.15,
+         "amount": 243.0
+        },
+        {
+         "line": 3,
+         "description": "Whiteboard markers (pack of 12)",
+         "quantity": 2,
+         "unitPrice": 100.72,
+         "amount": 201.44
+        },
+        {
+         "line": 4,
+         "description": "Lever arch files (pack of 10)",
+         "quantity": 2,
+         "unitPrice": 28.84,
+         "amount": 57.68
+        },
+        {
+         "line": 5,
+         "description": "Ergonomic footrest",
+         "quantity": 6,
+         "unitPrice": 20.75,
+         "amount": 124.5
+        },
+        {
+         "line": 6,
+         "description": "A4 copier paper, 80gsm (box of 5 reams)",
+         "quantity": 20,
+         "unitPrice": 35.0,
+         "amount": 700.0
+        },
+        {
+         "line": 7,
+         "description": "Desk lamp, LED",
+         "quantity": 10,
+         "unitPrice": 34.86,
+         "amount": 348.6
+        }
+       ],
+       "total": 1782.32
+      },
+      "needsReview": false
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 29,
+       "fieldsTotal": 29,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": false,
+       "actualFlag": false,
+       "passed": true
+      }
+     },
+     "costUsd": 0.167095
+    },
+    {
+     "caseId": "INV-CO-20944",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-CO-20944",
+       "vendorId": "v0412",
+       "issueDate": "2026-09-30",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Desk lamp, LED",
+         "quantity": 12,
+         "unitPrice": 100.98,
+         "amount": 1211.76
+        },
+        {
+         "line": 2,
+         "description": "Desk chair, mesh, task",
+         "quantity": 10,
+         "unitPrice": 96.3,
+         "amount": 963.0
+        },
+        {
+         "line": 3,
+         "description": "Monitor arm, dual",
+         "quantity": 10,
+         "unitPrice": 82.88,
+         "amount": 828.8
+        },
+        {
+         "line": 4,
+         "description": "Archive boxes (pack of 10)",
+         "quantity": 6,
+         "unitPrice": 43.89,
+         "amount": 263.34
+        },
+        {
+         "line": 5,
+         "description": "Hand sanitiser refill, 5L",
+         "quantity": 4,
+         "unitPrice": 81.13,
+         "amount": 324.52
+        },
+        {
+         "line": 6,
+         "description": "Printer maintenance visit",
+         "quantity": 4,
+         "unitPrice": 79.28,
+         "amount": 317.12
+        },
+        {
+         "line": 7,
+         "description": "Label printer tape, 24mm",
+         "quantity": 1,
+         "unitPrice": 21.63,
+         "amount": 21.63
+        }
+       ],
+       "total": 3930.17
+      },
+      "needsReview": false
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 29,
+       "fieldsTotal": 29,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": false,
+       "actualFlag": false,
+       "passed": true
+      }
+     },
+     "costUsd": 0.147083
+    },
+    {
+     "caseId": "INV-CO-21002",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-CO-21002",
+       "vendorId": "v0412",
+       "issueDate": "2026-10-03",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Toner cartridge, black, HL-L8360",
+         "quantity": 6,
+         "unitPrice": 93.63,
+         "amount": 561.78
+        },
+        {
+         "line": 2,
+         "description": "Shredder bags (roll of 50)",
+         "quantity": 1,
+         "unitPrice": 49.66,
+         "amount": 49.66
+        },
+        {
+         "line": 3,
+         "description": "Whiteboard markers (pack of 12)",
+         "quantity": 6,
+         "unitPrice": 56.12,
+         "amount": 336.72
+        },
+        {
+         "line": 4,
+         "description": "Label printer tape, 24mm",
+         "quantity": 10,
+         "unitPrice": 22.97,
+         "amount": 229.7
+        },
+        {
+         "line": 5,
+         "description": "A4 copier paper, 80gsm (box of 5 reams)",
+         "quantity": 1,
+         "unitPrice": 130.41,
+         "amount": 130.41
+        },
+        {
+         "line": 6,
+         "description": "Printer maintenance visit",
+         "quantity": 1,
+         "unitPrice": 89.36,
+         "amount": 89.36
+        }
+       ],
+       "total": 1397.63
+      },
+      "needsReview": false
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 25,
+       "fieldsTotal": 25,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": false,
+       "actualFlag": false,
+       "passed": true
+      }
+     },
+     "costUsd": 0.168091
+    },
+    {
+     "caseId": "INV-HH-2609-031",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-HH-2609-031",
+       "vendorId": "v0977",
+       "issueDate": "2026-09-30",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Linehaul Felixstowe to Manchester, 6 loads",
+         "quantity": 6,
+         "unitPrice": 1633.33,
+         "amount": 9800.0
+        },
+        {
+         "line": 2,
+         "description": "Port handling, Felixstowe",
+         "quantity": 1,
+         "unitPrice": 2640.0,
+         "amount": 2640.0
+        },
+        {
+         "line": 3,
+         "description": "Customs clearance",
+         "quantity": 1,
+         "unitPrice": 1850.0,
+         "amount": 1850.0
+        },
+        {
+         "line": 4,
+         "description": "Freight surcharge, September",
+         "quantity": 1,
+         "unitPrice": 1180.0,
+         "amount": 1180.0
+        },
+        {
+         "line": 5,
+         "description": "Pallet storage, 12 days",
+         "quantity": 12,
+         "unitPrice": 62.0,
+         "amount": 744.0
+        },
+        {
+         "line": 6,
+         "description": "Tail-lift delivery",
+         "quantity": 1,
+         "unitPrice": 185.0,
+         "amount": 185.0
+        }
+       ],
+       "total": 16399.0
+      },
+      "needsReview": false
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 25,
+       "fieldsTotal": 25,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": true,
+       "actualFlag": false,
+       "passed": false
+      }
+     },
+     "costUsd": 0.147353
+    },
+    {
+     "caseId": "INV-HH-2610-004",
+     "actual": {
+      "extractedInvoice": {
+       "invoiceNumber": "INV-HH-2610-004",
+       "vendorId": "v0977",
+       "issueDate": "2026-10-03",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Linehaul Rotterdam to Leeds, 8 loads",
+         "quantity": 8,
+         "unitPrice": 1775.0,
+         "amount": 14200.0
+        },
+        {
+         "line": 2,
+         "description": "Fuel surcharge",
+         "quantity": 1,
+         "unitPrice": 1460.0,
+         "amount": 1460.0
+        },
+        {
+         "line": 3,
+         "description": "Port handling, Rotterdam",
+         "quantity": 1,
+         "unitPrice": 3150.0,
+         "amount": 3150.0
+        },
+        {
+         "line": 4,
+         "description": "Customs clearance",
+         "quantity": 1,
+         "unitPrice": 1850.0,
+         "amount": 1850.0
+        },
+        {
+         "line": 5,
+         "description": "Waiting time, 3 h",
+         "quantity": 3,
+         "unitPrice": 90.0,
+         "amount": 270.0
+        }
+       ],
+       "total": 20930.0
+      },
+      "needsReview": false
+     },
+     "checks": {
+      "invoiceExtraction": {
+       "fieldsCorrect": 21,
+       "fieldsTotal": 21,
+       "passed": true
+      },
+      "discrepancyDetection": {
+       "expectedFlag": true,
+       "actualFlag": false,
+       "passed": false
+      }
+     },
+     "costUsd": 0.161776
+    }
+   ],
+   "totalCostUsd": 0.791398
+  }
+ ]
+}

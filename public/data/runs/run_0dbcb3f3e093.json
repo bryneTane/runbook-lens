@@ -1,0 +1,348 @@
+{
+ "runId": "run_0dbcb3f3e093",
+ "workflow": "reconcile_vendor",
+ "version": "v8",
+ "parentRunId": "run_fe5fca9bf5a7",
+ "events": [
+  {
+   "id": 1,
+   "runId": "run_0dbcb3f3e093",
+   "timestamp": "2026-10-07T06:00:01.607Z",
+   "type": "run_started",
+   "workflow": "reconcile_vendor",
+   "version": "v8",
+   "parentRunId": "run_fe5fca9bf5a7",
+   "parentStepId": "reconcile_vendor-2",
+   "input": {
+    "client": "brightwater",
+    "vendorId": "v0977",
+    "vendorName": "Harbourline Haulage BV",
+    "ledgerInvoices": [
+     {
+      "invoiceNumber": "INV-HH-2610-004",
+      "vendorId": "v0977",
+      "issueDate": "2026-10-03",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Linehaul Rotterdam to Leeds, 8 loads",
+        "quantity": 8,
+        "unitPrice": 1775.0,
+        "amount": 14200.0
+       },
+       {
+        "line": 2,
+        "description": "Fuel surcharge",
+        "quantity": 1,
+        "unitPrice": 1220.0,
+        "amount": 1220.0
+       },
+       {
+        "line": 3,
+        "description": "Port handling, Rotterdam",
+        "quantity": 1,
+        "unitPrice": 3150.0,
+        "amount": 3150.0
+       },
+       {
+        "line": 4,
+        "description": "Customs clearance",
+        "quantity": 1,
+        "unitPrice": 1850.0,
+        "amount": 1850.0
+       },
+       {
+        "line": 5,
+        "description": "Waiting time, 3 h",
+        "quantity": 3,
+        "unitPrice": 90.0,
+        "amount": 270.0
+       }
+      ],
+      "total": 20690.0
+     }
+    ],
+    "tolerance": {
+     "mode": "invoice",
+     "pct": 2.0
+    }
+   }
+  },
+  {
+   "id": 2,
+   "runId": "run_0dbcb3f3e093",
+   "timestamp": "2026-10-07T06:00:01.785Z",
+   "type": "step_started",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "input": {
+    "agent": "supplier-portal-reader",
+    "agentVersion": "3.3.0",
+    "environment": "web-browser",
+    "task": "Sign in to the Harbourline Haulage BV supplier portal, open invoice INV-HH-2610-004 and extract every line (description, quantity, unit price, amount) and the total.",
+    "vendorId": "v0977",
+    "invoiceNumber": "INV-HH-2610-004",
+    "outputSchema": "PortalInvoice@2"
+   }
+  },
+  {
+   "id": 3,
+   "runId": "run_0dbcb3f3e093",
+   "timestamp": "2026-10-07T06:00:55.568Z",
+   "type": "step_completed",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "output": {
+    "invoice": {
+     "invoiceNumber": "INV-HH-2610-004",
+     "vendorId": "v0977",
+     "issueDate": "2026-10-03",
+     "currency": "EUR",
+     "lines": [
+      {
+       "line": 1,
+       "description": "Linehaul Rotterdam to Leeds, 8 loads",
+       "quantity": 8,
+       "unitPrice": 1775.0,
+       "amount": 14200.0
+      },
+      {
+       "line": 2,
+       "description": "Fuel surcharge",
+       "quantity": 1,
+       "unitPrice": 1460.0,
+       "amount": 1460.0
+      },
+      {
+       "line": 3,
+       "description": "Port handling, Rotterdam",
+       "quantity": 1,
+       "unitPrice": 3150.0,
+       "amount": 3150.0
+      },
+      {
+       "line": 4,
+       "description": "Customs clearance",
+       "quantity": 1,
+       "unitPrice": 1850.0,
+       "amount": 1850.0
+      },
+      {
+       "line": 5,
+       "description": "Waiting time, 3 h",
+       "quantity": 3,
+       "unitPrice": 90.0,
+       "amount": 270.0
+      }
+     ],
+     "total": 20930.0
+    },
+    "source": "INV-HH-2610-004.pdf"
+   },
+   "cost": {
+    "usd": 0.125481,
+    "breakdown": {
+     "inference": 0.084241,
+     "environment": 0.016135,
+     "proxy": 0.025105,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 92877,
+    "output": 3106
+   },
+   "model": "agent-model-standard",
+   "agentRunId": "ar_30238dda9617"
+  },
+  {
+   "id": 4,
+   "runId": "run_0dbcb3f3e093",
+   "timestamp": "2026-10-07T06:00:55.691Z",
+   "type": "step_started",
+   "stepId": "match_invoice_lines-1",
+   "stepName": "match_invoice_lines",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "vendorId": "v0977",
+    "ledgerInvoices": [
+     "INV-HH-2610-004"
+    ],
+    "portalInvoices": [
+     {
+      "invoiceNumber": "INV-HH-2610-004",
+      "vendorId": "v0977",
+      "issueDate": "2026-10-03",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Linehaul Rotterdam to Leeds, 8 loads",
+        "quantity": 8,
+        "unitPrice": 1775.0,
+        "amount": 14200.0
+       },
+       {
+        "line": 2,
+        "description": "Fuel surcharge",
+        "quantity": 1,
+        "unitPrice": 1460.0,
+        "amount": 1460.0
+       },
+       {
+        "line": 3,
+        "description": "Port handling, Rotterdam",
+        "quantity": 1,
+        "unitPrice": 3150.0,
+        "amount": 3150.0
+       },
+       {
+        "line": 4,
+        "description": "Customs clearance",
+        "quantity": 1,
+        "unitPrice": 1850.0,
+        "amount": 1850.0
+       },
+       {
+        "line": 5,
+        "description": "Waiting time, 3 h",
+        "quantity": 3,
+        "unitPrice": 90.0,
+        "amount": 270.0
+       }
+      ],
+      "total": 20930.0
+     }
+    ],
+    "tolerance": {
+     "mode": "invoice",
+     "pct": 2.0
+    }
+   }
+  },
+  {
+   "id": 5,
+   "runId": "run_0dbcb3f3e093",
+   "timestamp": "2026-10-07T06:01:04.676Z",
+   "type": "step_completed",
+   "stepId": "match_invoice_lines-1",
+   "stepName": "match_invoice_lines",
+   "stepType": "task",
+   "attempt": 1,
+   "output": {
+    "vendorId": "v0977",
+    "matched": 4,
+    "mismatched": 1,
+    "discrepancies": [
+     {
+      "invoiceNumber": "INV-HH-2610-004",
+      "line": 2,
+      "description": "Fuel surcharge",
+      "portalAmount": 1460.0,
+      "ledgerAmount": 1220.0,
+      "difference": 240.0,
+      "differencePct": 19.67,
+      "invoiceDifferencePct": 1.16,
+      "withinTolerance": true
+     }
+    ],
+    "status": "reconciled"
+   },
+   "cost": {
+    "usd": 0.011408,
+    "breakdown": {
+     "inference": 0.011408,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 10152,
+    "output": 1027
+   },
+   "model": "llm-model-small"
+  },
+  {
+   "id": 6,
+   "runId": "run_0dbcb3f3e093",
+   "timestamp": "2026-10-07T06:01:04.741Z",
+   "type": "run_completed",
+   "status": "completed",
+   "output": {
+    "vendorId": "v0977",
+    "status": "reconciled",
+    "invoices": [
+     "INV-HH-2610-004"
+    ],
+    "matched": 4,
+    "mismatched": 1
+   }
+  }
+ ],
+ "agentRuns": {
+  "ar_30238dda9617": {
+   "agentRunId": "ar_30238dda9617",
+   "url": "/agent-runs/ar_30238dda9617",
+   "agent": "supplier-portal-reader",
+   "agentVersion": "3.3.0",
+   "environment": "web-browser",
+   "status": "completed",
+   "startedAt": "2026-10-07T06:00:01.785Z",
+   "endedAt": "2026-10-07T06:00:55.568Z",
+   "stepCount": 7,
+   "actions": [
+    {
+     "at": "2026-10-07T06:00:01.785Z",
+     "action": "open_url",
+     "detail": "https://portal.harbourline.example/invoices"
+    },
+    {
+     "at": "2026-10-07T06:00:09.808Z",
+     "action": "observe",
+     "detail": "Session restored from saved browser profile; already signed in"
+    },
+    {
+     "at": "2026-10-07T06:00:13.839Z",
+     "action": "click",
+     "detail": "Invoices > October 2026"
+    },
+    {
+     "at": "2026-10-07T06:00:22.895Z",
+     "action": "click",
+     "detail": "Open INV-HH-2610-004"
+    },
+    {
+     "at": "2026-10-07T06:00:30.334Z",
+     "action": "download",
+     "detail": "INV-HH-2610-004.pdf"
+    },
+    {
+     "at": "2026-10-07T06:00:35.629Z",
+     "action": "extract",
+     "detail": "Read 5 lines, invoice total 20930.00 EUR"
+    },
+    {
+     "at": "2026-10-07T06:00:53.934Z",
+     "action": "finish",
+     "detail": "Returned structured invoice"
+    }
+   ],
+   "output": {
+    "invoiceNumber": "INV-HH-2610-004",
+    "total": 20930.0,
+    "lineCount": 5
+   },
+   "error": null,
+   "runId": "run_0dbcb3f3e093",
+   "stepId": "run_agent-1",
+   "attempt": 1
+  }
+ }
+}

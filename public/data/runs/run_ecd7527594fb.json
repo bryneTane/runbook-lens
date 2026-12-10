@@ -1,0 +1,678 @@
+{
+ "runId": "run_ecd7527594fb",
+ "workflow": "reconcile_vendor",
+ "version": "v7",
+ "parentRunId": "run_495db021ac8d",
+ "events": [
+  {
+   "id": 1,
+   "runId": "run_ecd7527594fb",
+   "timestamp": "2026-10-06T06:00:02.232Z",
+   "type": "run_started",
+   "workflow": "reconcile_vendor",
+   "version": "v7",
+   "parentRunId": "run_495db021ac8d",
+   "parentStepId": "reconcile_vendor-1",
+   "input": {
+    "client": "brightwater",
+    "vendorId": "v0412",
+    "vendorName": "Calder Office Supplies Ltd",
+    "ledgerInvoices": [
+     {
+      "invoiceNumber": "INV-CO-20931",
+      "vendorId": "v0412",
+      "issueDate": "2026-09-28",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Desk chair, mesh, task",
+        "quantity": 5,
+        "unitPrice": 21.42,
+        "amount": 107.1
+       },
+       {
+        "line": 2,
+        "description": "Shredder bags (roll of 50)",
+        "quantity": 20,
+        "unitPrice": 12.15,
+        "amount": 243.0
+       },
+       {
+        "line": 3,
+        "description": "Whiteboard markers (pack of 12)",
+        "quantity": 2,
+        "unitPrice": 100.72,
+        "amount": 201.44
+       },
+       {
+        "line": 4,
+        "description": "Lever arch files (pack of 10)",
+        "quantity": 2,
+        "unitPrice": 28.84,
+        "amount": 57.68
+       },
+       {
+        "line": 5,
+        "description": "Ergonomic footrest",
+        "quantity": 6,
+        "unitPrice": 20.75,
+        "amount": 124.5
+       },
+       {
+        "line": 6,
+        "description": "A4 copier paper, 80gsm (box of 5 reams)",
+        "quantity": 20,
+        "unitPrice": 35.0,
+        "amount": 700.0
+       },
+       {
+        "line": 7,
+        "description": "Desk lamp, LED",
+        "quantity": 10,
+        "unitPrice": 34.86,
+        "amount": 348.6
+       }
+      ],
+      "total": 1782.32
+     },
+     {
+      "invoiceNumber": "INV-CO-20944",
+      "vendorId": "v0412",
+      "issueDate": "2026-09-30",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Desk lamp, LED",
+        "quantity": 12,
+        "unitPrice": 100.98,
+        "amount": 1211.76
+       },
+       {
+        "line": 2,
+        "description": "Desk chair, mesh, task",
+        "quantity": 10,
+        "unitPrice": 96.3,
+        "amount": 963.0
+       },
+       {
+        "line": 3,
+        "description": "Monitor arm, dual",
+        "quantity": 10,
+        "unitPrice": 82.88,
+        "amount": 828.8
+       },
+       {
+        "line": 4,
+        "description": "Archive boxes (pack of 10)",
+        "quantity": 6,
+        "unitPrice": 43.89,
+        "amount": 263.34
+       },
+       {
+        "line": 5,
+        "description": "Hand sanitiser refill, 5L",
+        "quantity": 4,
+        "unitPrice": 81.13,
+        "amount": 324.52
+       },
+       {
+        "line": 6,
+        "description": "Printer maintenance visit",
+        "quantity": 4,
+        "unitPrice": 79.28,
+        "amount": 317.12
+       },
+       {
+        "line": 7,
+        "description": "Label printer tape, 24mm",
+        "quantity": 1,
+        "unitPrice": 21.63,
+        "amount": 21.63
+       }
+      ],
+      "total": 3930.17
+     }
+    ],
+    "tolerance": {
+     "mode": "line",
+     "pct": 0.5
+    }
+   }
+  },
+  {
+   "id": 2,
+   "runId": "run_ecd7527594fb",
+   "timestamp": "2026-10-06T06:00:02.380Z",
+   "type": "step_started",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "input": {
+    "agent": "supplier-portal-reader",
+    "agentVersion": "3.2.1",
+    "environment": "web-browser",
+    "task": "Sign in to the Calder Office Supplies Ltd supplier portal, open invoice INV-CO-20931 and extract every line (description, quantity, unit price, amount) and the total.",
+    "vendorId": "v0412",
+    "invoiceNumber": "INV-CO-20931",
+    "outputSchema": "PortalInvoice@2"
+   }
+  },
+  {
+   "id": 3,
+   "runId": "run_ecd7527594fb",
+   "timestamp": "2026-10-06T06:01:29.176Z",
+   "type": "step_completed",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "output": {
+    "invoice": {
+     "invoiceNumber": "INV-CO-20931",
+     "vendorId": "v0412",
+     "issueDate": "2026-09-28",
+     "currency": "EUR",
+     "lines": [
+      {
+       "line": 1,
+       "description": "Desk chair, mesh, task",
+       "quantity": 5,
+       "unitPrice": 21.42,
+       "amount": 107.1
+      },
+      {
+       "line": 2,
+       "description": "Shredder bags (roll of 50)",
+       "quantity": 20,
+       "unitPrice": 12.15,
+       "amount": 243.0
+      },
+      {
+       "line": 3,
+       "description": "Whiteboard markers (pack of 12)",
+       "quantity": 2,
+       "unitPrice": 100.72,
+       "amount": 201.44
+      },
+      {
+       "line": 4,
+       "description": "Lever arch files (pack of 10)",
+       "quantity": 2,
+       "unitPrice": 28.84,
+       "amount": 57.68
+      },
+      {
+       "line": 5,
+       "description": "Ergonomic footrest",
+       "quantity": 6,
+       "unitPrice": 20.75,
+       "amount": 124.5
+      },
+      {
+       "line": 6,
+       "description": "A4 copier paper, 80gsm (box of 5 reams)",
+       "quantity": 20,
+       "unitPrice": 35.0,
+       "amount": 700.0
+      },
+      {
+       "line": 7,
+       "description": "Desk lamp, LED",
+       "quantity": 10,
+       "unitPrice": 34.86,
+       "amount": 348.6
+      }
+     ],
+     "total": 1782.32
+    },
+    "source": "INV-CO-20931.pdf"
+   },
+   "cost": {
+    "usd": 0.220037,
+    "breakdown": {
+     "inference": 0.154785,
+     "environment": 0.026039,
+     "proxy": 0.039213,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 177233,
+    "output": 4062
+   },
+   "model": "agent-model-standard",
+   "agentRunId": "ar_7dc5d3a35db7"
+  },
+  {
+   "id": 4,
+   "runId": "run_ecd7527594fb",
+   "timestamp": "2026-10-06T06:01:29.282Z",
+   "type": "step_started",
+   "stepId": "run_agent-2",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "input": {
+    "agent": "supplier-portal-reader",
+    "agentVersion": "3.2.1",
+    "environment": "web-browser",
+    "task": "Sign in to the Calder Office Supplies Ltd supplier portal, open invoice INV-CO-20944 and extract every line (description, quantity, unit price, amount) and the total.",
+    "vendorId": "v0412",
+    "invoiceNumber": "INV-CO-20944",
+    "outputSchema": "PortalInvoice@2"
+   }
+  },
+  {
+   "id": 5,
+   "runId": "run_ecd7527594fb",
+   "timestamp": "2026-10-06T06:02:53.752Z",
+   "type": "step_completed",
+   "stepId": "run_agent-2",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "output": {
+    "invoice": {
+     "invoiceNumber": "INV-CO-20944",
+     "vendorId": "v0412",
+     "issueDate": "2026-09-30",
+     "currency": "EUR",
+     "lines": [
+      {
+       "line": 1,
+       "description": "Desk lamp, LED",
+       "quantity": 12,
+       "unitPrice": 100.98,
+       "amount": 1211.76
+      },
+      {
+       "line": 2,
+       "description": "Desk chair, mesh, task",
+       "quantity": 10,
+       "unitPrice": 96.3,
+       "amount": 963.0
+      },
+      {
+       "line": 3,
+       "description": "Monitor arm, dual",
+       "quantity": 10,
+       "unitPrice": 82.88,
+       "amount": 828.8
+      },
+      {
+       "line": 4,
+       "description": "Archive boxes (pack of 10)",
+       "quantity": 6,
+       "unitPrice": 43.89,
+       "amount": 263.34
+      },
+      {
+       "line": 5,
+       "description": "Hand sanitiser refill, 5L",
+       "quantity": 4,
+       "unitPrice": 81.13,
+       "amount": 324.52
+      },
+      {
+       "line": 6,
+       "description": "Printer maintenance visit",
+       "quantity": 4,
+       "unitPrice": 79.28,
+       "amount": 317.12
+      },
+      {
+       "line": 7,
+       "description": "Label printer tape, 24mm",
+       "quantity": 1,
+       "unitPrice": 21.63,
+       "amount": 21.63
+      }
+     ],
+     "total": 3930.17
+    },
+    "source": "INV-CO-20944.pdf"
+   },
+   "cost": {
+    "usd": 0.220897,
+    "breakdown": {
+     "inference": 0.149852,
+     "environment": 0.025341,
+     "proxy": 0.045704,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 167507,
+    "output": 4952
+   },
+   "model": "agent-model-standard",
+   "agentRunId": "ar_27667484f3e1"
+  },
+  {
+   "id": 6,
+   "runId": "run_ecd7527594fb",
+   "timestamp": "2026-10-06T06:02:53.872Z",
+   "type": "step_started",
+   "stepId": "match_invoice_lines-1",
+   "stepName": "match_invoice_lines",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "vendorId": "v0412",
+    "ledgerInvoices": [
+     "INV-CO-20931",
+     "INV-CO-20944"
+    ],
+    "portalInvoices": [
+     {
+      "invoiceNumber": "INV-CO-20931",
+      "vendorId": "v0412",
+      "issueDate": "2026-09-28",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Desk chair, mesh, task",
+        "quantity": 5,
+        "unitPrice": 21.42,
+        "amount": 107.1
+       },
+       {
+        "line": 2,
+        "description": "Shredder bags (roll of 50)",
+        "quantity": 20,
+        "unitPrice": 12.15,
+        "amount": 243.0
+       },
+       {
+        "line": 3,
+        "description": "Whiteboard markers (pack of 12)",
+        "quantity": 2,
+        "unitPrice": 100.72,
+        "amount": 201.44
+       },
+       {
+        "line": 4,
+        "description": "Lever arch files (pack of 10)",
+        "quantity": 2,
+        "unitPrice": 28.84,
+        "amount": 57.68
+       },
+       {
+        "line": 5,
+        "description": "Ergonomic footrest",
+        "quantity": 6,
+        "unitPrice": 20.75,
+        "amount": 124.5
+       },
+       {
+        "line": 6,
+        "description": "A4 copier paper, 80gsm (box of 5 reams)",
+        "quantity": 20,
+        "unitPrice": 35.0,
+        "amount": 700.0
+       },
+       {
+        "line": 7,
+        "description": "Desk lamp, LED",
+        "quantity": 10,
+        "unitPrice": 34.86,
+        "amount": 348.6
+       }
+      ],
+      "total": 1782.32
+     },
+     {
+      "invoiceNumber": "INV-CO-20944",
+      "vendorId": "v0412",
+      "issueDate": "2026-09-30",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Desk lamp, LED",
+        "quantity": 12,
+        "unitPrice": 100.98,
+        "amount": 1211.76
+       },
+       {
+        "line": 2,
+        "description": "Desk chair, mesh, task",
+        "quantity": 10,
+        "unitPrice": 96.3,
+        "amount": 963.0
+       },
+       {
+        "line": 3,
+        "description": "Monitor arm, dual",
+        "quantity": 10,
+        "unitPrice": 82.88,
+        "amount": 828.8
+       },
+       {
+        "line": 4,
+        "description": "Archive boxes (pack of 10)",
+        "quantity": 6,
+        "unitPrice": 43.89,
+        "amount": 263.34
+       },
+       {
+        "line": 5,
+        "description": "Hand sanitiser refill, 5L",
+        "quantity": 4,
+        "unitPrice": 81.13,
+        "amount": 324.52
+       },
+       {
+        "line": 6,
+        "description": "Printer maintenance visit",
+        "quantity": 4,
+        "unitPrice": 79.28,
+        "amount": 317.12
+       },
+       {
+        "line": 7,
+        "description": "Label printer tape, 24mm",
+        "quantity": 1,
+        "unitPrice": 21.63,
+        "amount": 21.63
+       }
+      ],
+      "total": 3930.17
+     }
+    ],
+    "tolerance": {
+     "mode": "line",
+     "pct": 0.5
+    }
+   }
+  },
+  {
+   "id": 7,
+   "runId": "run_ecd7527594fb",
+   "timestamp": "2026-10-06T06:03:03.160Z",
+   "type": "step_completed",
+   "stepId": "match_invoice_lines-1",
+   "stepName": "match_invoice_lines",
+   "stepType": "task",
+   "attempt": 1,
+   "output": {
+    "vendorId": "v0412",
+    "matched": 14,
+    "mismatched": 0,
+    "discrepancies": [],
+    "status": "reconciled"
+   },
+   "cost": {
+    "usd": 0.012538,
+    "breakdown": {
+     "inference": 0.012538,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 10333,
+    "output": 1335
+   },
+   "model": "llm-model-small"
+  },
+  {
+   "id": 8,
+   "runId": "run_ecd7527594fb",
+   "timestamp": "2026-10-06T06:03:03.256Z",
+   "type": "run_completed",
+   "status": "completed",
+   "output": {
+    "vendorId": "v0412",
+    "status": "reconciled",
+    "invoices": [
+     "INV-CO-20931",
+     "INV-CO-20944"
+    ],
+    "matched": 14,
+    "mismatched": 0
+   }
+  }
+ ],
+ "agentRuns": {
+  "ar_7dc5d3a35db7": {
+   "agentRunId": "ar_7dc5d3a35db7",
+   "url": "/agent-runs/ar_7dc5d3a35db7",
+   "agent": "supplier-portal-reader",
+   "agentVersion": "3.2.1",
+   "environment": "web-browser",
+   "status": "completed",
+   "startedAt": "2026-10-06T06:00:02.380Z",
+   "endedAt": "2026-10-06T06:01:29.176Z",
+   "stepCount": 9,
+   "actions": [
+    {
+     "at": "2026-10-06T06:00:02.380Z",
+     "action": "open_url",
+     "detail": "https://suppliers.calder-office.example/portal/login"
+    },
+    {
+     "at": "2026-10-06T06:00:10.004Z",
+     "action": "type",
+     "detail": "Username and password from vault entry v0412-portal"
+    },
+    {
+     "at": "2026-10-06T06:00:20.909Z",
+     "action": "observe",
+     "detail": "MFA prompt; code retrieved from mailbox connector"
+    },
+    {
+     "at": "2026-10-06T06:00:35.960Z",
+     "action": "type",
+     "detail": "MFA code entered; signed in"
+    },
+    {
+     "at": "2026-10-06T06:00:43.423Z",
+     "action": "click",
+     "detail": "Invoices > September 2026"
+    },
+    {
+     "at": "2026-10-06T06:00:52.759Z",
+     "action": "click",
+     "detail": "Open INV-CO-20931"
+    },
+    {
+     "at": "2026-10-06T06:01:01.309Z",
+     "action": "download",
+     "detail": "INV-CO-20931.pdf"
+    },
+    {
+     "at": "2026-10-06T06:01:07.235Z",
+     "action": "extract",
+     "detail": "Read 7 lines, invoice total 1782.32 EUR"
+    },
+    {
+     "at": "2026-10-06T06:01:27.409Z",
+     "action": "finish",
+     "detail": "Returned structured invoice"
+    }
+   ],
+   "output": {
+    "invoiceNumber": "INV-CO-20931",
+    "total": 1782.32,
+    "lineCount": 7
+   },
+   "error": null,
+   "runId": "run_ecd7527594fb",
+   "stepId": "run_agent-1",
+   "attempt": 1
+  },
+  "ar_27667484f3e1": {
+   "agentRunId": "ar_27667484f3e1",
+   "url": "/agent-runs/ar_27667484f3e1",
+   "agent": "supplier-portal-reader",
+   "agentVersion": "3.2.1",
+   "environment": "web-browser",
+   "status": "completed",
+   "startedAt": "2026-10-06T06:01:29.282Z",
+   "endedAt": "2026-10-06T06:02:53.752Z",
+   "stepCount": 9,
+   "actions": [
+    {
+     "at": "2026-10-06T06:01:29.282Z",
+     "action": "open_url",
+     "detail": "https://suppliers.calder-office.example/portal/login"
+    },
+    {
+     "at": "2026-10-06T06:01:37.671Z",
+     "action": "type",
+     "detail": "Username and password from vault entry v0412-portal"
+    },
+    {
+     "at": "2026-10-06T06:01:47.754Z",
+     "action": "observe",
+     "detail": "MFA prompt; code retrieved from mailbox connector"
+    },
+    {
+     "at": "2026-10-06T06:02:03.501Z",
+     "action": "type",
+     "detail": "MFA code entered; signed in"
+    },
+    {
+     "at": "2026-10-06T06:02:09.826Z",
+     "action": "click",
+     "detail": "Invoices > September 2026"
+    },
+    {
+     "at": "2026-10-06T06:02:19.605Z",
+     "action": "click",
+     "detail": "Open INV-CO-20944"
+    },
+    {
+     "at": "2026-10-06T06:02:27.414Z",
+     "action": "download",
+     "detail": "INV-CO-20944.pdf"
+    },
+    {
+     "at": "2026-10-06T06:02:33.472Z",
+     "action": "extract",
+     "detail": "Read 7 lines, invoice total 3930.17 EUR"
+    },
+    {
+     "at": "2026-10-06T06:02:51.660Z",
+     "action": "finish",
+     "detail": "Returned structured invoice"
+    }
+   ],
+   "output": {
+    "invoiceNumber": "INV-CO-20944",
+    "total": 3930.17,
+    "lineCount": 7
+   },
+   "error": null,
+   "runId": "run_ecd7527594fb",
+   "stepId": "run_agent-2",
+   "attempt": 1
+  }
+ }
+}

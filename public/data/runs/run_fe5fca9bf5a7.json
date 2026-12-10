@@ -1,0 +1,456 @@
+{
+ "runId": "run_fe5fca9bf5a7",
+ "workflow": "invoice_reconciliation",
+ "version": "v8",
+ "parentRunId": null,
+ "events": [
+  {
+   "id": 1,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:00:00.087Z",
+   "type": "run_started",
+   "workflow": "invoice_reconciliation",
+   "version": "v8",
+   "parentRunId": null,
+   "parentStepId": null,
+   "input": {
+    "client": "brightwater",
+    "period": "2026-10",
+    "vendors": [
+     "v0412",
+     "v0977"
+    ],
+    "tolerance": {
+     "mode": "invoice",
+     "pct": 2.0
+    },
+    "reviewWindowSeconds": 1800,
+    "notifyChannel": "#finance-ap-brightwater"
+   },
+   "changelog": "v8: reuse saved portal session; tolerance now checked per invoice (2%) instead of per line (0.5%)"
+  },
+  {
+   "id": 2,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:00:00.249Z",
+   "type": "step_started",
+   "stepId": "fetch_open_invoices-1",
+   "stepName": "fetch_open_invoices",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "client": "brightwater",
+    "period": "2026-10",
+    "vendors": [
+     "v0412",
+     "v0977"
+    ],
+    "system": "erp"
+   }
+  },
+  {
+   "id": 3,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:00:01.459Z",
+   "type": "step_completed",
+   "stepId": "fetch_open_invoices-1",
+   "stepName": "fetch_open_invoices",
+   "stepType": "task",
+   "attempt": 1,
+   "output": {
+    "period": "2026-10",
+    "openInvoices": {
+     "v0412": [
+      {
+       "invoiceNumber": "INV-CO-21002",
+       "vendorId": "v0412",
+       "issueDate": "2026-10-03",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Toner cartridge, black, HL-L8360",
+         "quantity": 6,
+         "unitPrice": 93.63,
+         "amount": 561.78
+        },
+        {
+         "line": 2,
+         "description": "Shredder bags (roll of 50)",
+         "quantity": 1,
+         "unitPrice": 49.66,
+         "amount": 49.66
+        },
+        {
+         "line": 3,
+         "description": "Whiteboard markers (pack of 12)",
+         "quantity": 6,
+         "unitPrice": 56.12,
+         "amount": 336.72
+        },
+        {
+         "line": 4,
+         "description": "Label printer tape, 24mm",
+         "quantity": 10,
+         "unitPrice": 22.97,
+         "amount": 229.7
+        },
+        {
+         "line": 5,
+         "description": "A4 copier paper, 80gsm (box of 5 reams)",
+         "quantity": 1,
+         "unitPrice": 130.41,
+         "amount": 130.41
+        },
+        {
+         "line": 6,
+         "description": "Printer maintenance visit",
+         "quantity": 1,
+         "unitPrice": 89.36,
+         "amount": 89.36
+        }
+       ],
+       "total": 1397.63
+      }
+     ],
+     "v0977": [
+      {
+       "invoiceNumber": "INV-HH-2610-004",
+       "vendorId": "v0977",
+       "issueDate": "2026-10-03",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Linehaul Rotterdam to Leeds, 8 loads",
+         "quantity": 8,
+         "unitPrice": 1775.0,
+         "amount": 14200.0
+        },
+        {
+         "line": 2,
+         "description": "Fuel surcharge",
+         "quantity": 1,
+         "unitPrice": 1220.0,
+         "amount": 1220.0
+        },
+        {
+         "line": 3,
+         "description": "Port handling, Rotterdam",
+         "quantity": 1,
+         "unitPrice": 3150.0,
+         "amount": 3150.0
+        },
+        {
+         "line": 4,
+         "description": "Customs clearance",
+         "quantity": 1,
+         "unitPrice": 1850.0,
+         "amount": 1850.0
+        },
+        {
+         "line": 5,
+         "description": "Waiting time, 3 h",
+         "quantity": 3,
+         "unitPrice": 90.0,
+         "amount": 270.0
+        }
+       ],
+       "total": 20690.0
+      }
+     ]
+    },
+    "count": 2
+   },
+   "cost": {
+    "usd": 0.008,
+    "breakdown": {
+     "inference": 0.0,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.008
+    }
+   }
+  },
+  {
+   "id": 4,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:00:01.590Z",
+   "type": "child_run_started",
+   "stepId": "reconcile_vendor-1",
+   "stepName": "reconcile_vendor",
+   "stepType": "child_run",
+   "childRunId": "run_98bcdf2ad9f6",
+   "input": {
+    "client": "brightwater",
+    "vendorId": "v0412",
+    "vendorName": "Calder Office Supplies Ltd",
+    "ledgerInvoices": [
+     {
+      "invoiceNumber": "INV-CO-21002",
+      "vendorId": "v0412",
+      "issueDate": "2026-10-03",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Toner cartridge, black, HL-L8360",
+        "quantity": 6,
+        "unitPrice": 93.63,
+        "amount": 561.78
+       },
+       {
+        "line": 2,
+        "description": "Shredder bags (roll of 50)",
+        "quantity": 1,
+        "unitPrice": 49.66,
+        "amount": 49.66
+       },
+       {
+        "line": 3,
+        "description": "Whiteboard markers (pack of 12)",
+        "quantity": 6,
+        "unitPrice": 56.12,
+        "amount": 336.72
+       },
+       {
+        "line": 4,
+        "description": "Label printer tape, 24mm",
+        "quantity": 10,
+        "unitPrice": 22.97,
+        "amount": 229.7
+       },
+       {
+        "line": 5,
+        "description": "A4 copier paper, 80gsm (box of 5 reams)",
+        "quantity": 1,
+        "unitPrice": 130.41,
+        "amount": 130.41
+       },
+       {
+        "line": 6,
+        "description": "Printer maintenance visit",
+        "quantity": 1,
+        "unitPrice": 89.36,
+        "amount": 89.36
+       }
+      ],
+      "total": 1397.63
+     }
+    ],
+    "tolerance": {
+     "mode": "invoice",
+     "pct": 2.0
+    }
+   }
+  },
+  {
+   "id": 5,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:00:01.711Z",
+   "type": "child_run_started",
+   "stepId": "reconcile_vendor-2",
+   "stepName": "reconcile_vendor",
+   "stepType": "child_run",
+   "childRunId": "run_0dbcb3f3e093",
+   "input": {
+    "client": "brightwater",
+    "vendorId": "v0977",
+    "vendorName": "Harbourline Haulage BV",
+    "ledgerInvoices": [
+     {
+      "invoiceNumber": "INV-HH-2610-004",
+      "vendorId": "v0977",
+      "issueDate": "2026-10-03",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Linehaul Rotterdam to Leeds, 8 loads",
+        "quantity": 8,
+        "unitPrice": 1775.0,
+        "amount": 14200.0
+       },
+       {
+        "line": 2,
+        "description": "Fuel surcharge",
+        "quantity": 1,
+        "unitPrice": 1220.0,
+        "amount": 1220.0
+       },
+       {
+        "line": 3,
+        "description": "Port handling, Rotterdam",
+        "quantity": 1,
+        "unitPrice": 3150.0,
+        "amount": 3150.0
+       },
+       {
+        "line": 4,
+        "description": "Customs clearance",
+        "quantity": 1,
+        "unitPrice": 1850.0,
+        "amount": 1850.0
+       },
+       {
+        "line": 5,
+        "description": "Waiting time, 3 h",
+        "quantity": 3,
+        "unitPrice": 90.0,
+        "amount": 270.0
+       }
+      ],
+      "total": 20690.0
+     }
+    ],
+    "tolerance": {
+     "mode": "invoice",
+     "pct": 2.0
+    }
+   }
+  },
+  {
+   "id": 6,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:01:04.778Z",
+   "type": "child_run_completed",
+   "stepId": "reconcile_vendor-2",
+   "stepName": "reconcile_vendor",
+   "stepType": "child_run",
+   "childRunId": "run_0dbcb3f3e093",
+   "status": "completed",
+   "output": {
+    "vendorId": "v0977",
+    "status": "reconciled",
+    "invoices": [
+     "INV-HH-2610-004"
+    ],
+    "matched": 4,
+    "mismatched": 1
+   }
+  },
+  {
+   "id": 7,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:01:05.375Z",
+   "type": "child_run_completed",
+   "stepId": "reconcile_vendor-1",
+   "stepName": "reconcile_vendor",
+   "stepType": "child_run",
+   "childRunId": "run_98bcdf2ad9f6",
+   "status": "completed",
+   "output": {
+    "vendorId": "v0412",
+    "status": "reconciled",
+    "invoices": [
+     "INV-CO-21002"
+    ],
+    "matched": 6,
+    "mismatched": 0
+   }
+  },
+  {
+   "id": 8,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:01:05.487Z",
+   "type": "step_started",
+   "stepId": "notify_finance_team-1",
+   "stepName": "notify_finance_team",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "channel": "#finance-ap-brightwater",
+    "message": "All 2 vendors reconciled for 2026-10. Posting to the ledger now.",
+    "needsReview": [],
+    "runLink": "/workflows/invoice-reconciliation-brightwater-20261007/runs/fe5fca9b-f5a7-417a-9d80-7c942fd5d481"
+   }
+  },
+  {
+   "id": 9,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:01:05.949Z",
+   "type": "step_completed",
+   "stepId": "notify_finance_team-1",
+   "stepName": "notify_finance_team",
+   "stepType": "task",
+   "attempt": 1,
+   "output": {
+    "ok": true,
+    "messageTs": "1791767576.571734"
+   },
+   "cost": {
+    "usd": 0.0004,
+    "breakdown": {
+     "inference": 0.0,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.0004
+    }
+   }
+  },
+  {
+   "id": 10,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:01:06.125Z",
+   "type": "step_started",
+   "stepId": "post_ledger_entries-1",
+   "stepName": "post_ledger_entries",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "client": "brightwater",
+    "period": "2026-10",
+    "invoices": [
+     "INV-CO-21002",
+     "INV-HH-2610-004"
+    ],
+    "held": []
+   }
+  },
+  {
+   "id": 11,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:01:07.889Z",
+   "type": "step_completed",
+   "stepId": "post_ledger_entries-1",
+   "stepName": "post_ledger_entries",
+   "stepType": "task",
+   "attempt": 1,
+   "output": {
+    "journalId": "JE-2026-87848",
+    "postedInvoices": [
+     "INV-CO-21002",
+     "INV-HH-2610-004"
+    ],
+    "held": []
+   },
+   "cost": {
+    "usd": 0.003,
+    "breakdown": {
+     "inference": 0.0,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.003
+    }
+   }
+  },
+  {
+   "id": 12,
+   "runId": "run_fe5fca9bf5a7",
+   "timestamp": "2026-10-07T06:01:07.957Z",
+   "type": "run_completed",
+   "status": "completed",
+   "output": {
+    "period": "2026-10",
+    "decision": "post_all",
+    "posted": [
+     "v0412",
+     "v0977"
+    ],
+    "needsReview": [],
+    "journalId": "JE-2026-87848"
+   }
+  }
+ ],
+ "agentRuns": {}
+}

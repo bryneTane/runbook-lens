@@ -1,0 +1,684 @@
+{
+ "runId": "run_495db021ac8d",
+ "workflow": "invoice_reconciliation",
+ "version": "v7",
+ "parentRunId": null,
+ "events": [
+  {
+   "id": 1,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:00:00.112Z",
+   "type": "run_started",
+   "workflow": "invoice_reconciliation",
+   "version": "v7",
+   "parentRunId": null,
+   "parentStepId": null,
+   "input": {
+    "client": "brightwater",
+    "period": "2026-09",
+    "vendors": [
+     "v0412",
+     "v0977"
+    ],
+    "tolerance": {
+     "mode": "line",
+     "pct": 0.5
+    },
+    "reviewWindowSeconds": 1800,
+    "notifyChannel": "#finance-ap-brightwater"
+   },
+   "changelog": "v7: retry run_agent up to 3 attempts"
+  },
+  {
+   "id": 2,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:00:00.226Z",
+   "type": "step_started",
+   "stepId": "fetch_open_invoices-1",
+   "stepName": "fetch_open_invoices",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "client": "brightwater",
+    "period": "2026-09",
+    "vendors": [
+     "v0412",
+     "v0977"
+    ],
+    "system": "erp"
+   }
+  },
+  {
+   "id": 3,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:00:02.075Z",
+   "type": "step_completed",
+   "stepId": "fetch_open_invoices-1",
+   "stepName": "fetch_open_invoices",
+   "stepType": "task",
+   "attempt": 1,
+   "output": {
+    "period": "2026-09",
+    "openInvoices": {
+     "v0412": [
+      {
+       "invoiceNumber": "INV-CO-20931",
+       "vendorId": "v0412",
+       "issueDate": "2026-09-28",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Desk chair, mesh, task",
+         "quantity": 5,
+         "unitPrice": 21.42,
+         "amount": 107.1
+        },
+        {
+         "line": 2,
+         "description": "Shredder bags (roll of 50)",
+         "quantity": 20,
+         "unitPrice": 12.15,
+         "amount": 243.0
+        },
+        {
+         "line": 3,
+         "description": "Whiteboard markers (pack of 12)",
+         "quantity": 2,
+         "unitPrice": 100.72,
+         "amount": 201.44
+        },
+        {
+         "line": 4,
+         "description": "Lever arch files (pack of 10)",
+         "quantity": 2,
+         "unitPrice": 28.84,
+         "amount": 57.68
+        },
+        {
+         "line": 5,
+         "description": "Ergonomic footrest",
+         "quantity": 6,
+         "unitPrice": 20.75,
+         "amount": 124.5
+        },
+        {
+         "line": 6,
+         "description": "A4 copier paper, 80gsm (box of 5 reams)",
+         "quantity": 20,
+         "unitPrice": 35.0,
+         "amount": 700.0
+        },
+        {
+         "line": 7,
+         "description": "Desk lamp, LED",
+         "quantity": 10,
+         "unitPrice": 34.86,
+         "amount": 348.6
+        }
+       ],
+       "total": 1782.32
+      },
+      {
+       "invoiceNumber": "INV-CO-20944",
+       "vendorId": "v0412",
+       "issueDate": "2026-09-30",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Desk lamp, LED",
+         "quantity": 12,
+         "unitPrice": 100.98,
+         "amount": 1211.76
+        },
+        {
+         "line": 2,
+         "description": "Desk chair, mesh, task",
+         "quantity": 10,
+         "unitPrice": 96.3,
+         "amount": 963.0
+        },
+        {
+         "line": 3,
+         "description": "Monitor arm, dual",
+         "quantity": 10,
+         "unitPrice": 82.88,
+         "amount": 828.8
+        },
+        {
+         "line": 4,
+         "description": "Archive boxes (pack of 10)",
+         "quantity": 6,
+         "unitPrice": 43.89,
+         "amount": 263.34
+        },
+        {
+         "line": 5,
+         "description": "Hand sanitiser refill, 5L",
+         "quantity": 4,
+         "unitPrice": 81.13,
+         "amount": 324.52
+        },
+        {
+         "line": 6,
+         "description": "Printer maintenance visit",
+         "quantity": 4,
+         "unitPrice": 79.28,
+         "amount": 317.12
+        },
+        {
+         "line": 7,
+         "description": "Label printer tape, 24mm",
+         "quantity": 1,
+         "unitPrice": 21.63,
+         "amount": 21.63
+        }
+       ],
+       "total": 3930.17
+      }
+     ],
+     "v0977": [
+      {
+       "invoiceNumber": "INV-HH-2609-031",
+       "vendorId": "v0977",
+       "issueDate": "2026-09-30",
+       "currency": "EUR",
+       "lines": [
+        {
+         "line": 1,
+         "description": "Linehaul Felixstowe to Manchester, 6 loads",
+         "quantity": 6,
+         "unitPrice": 1633.33,
+         "amount": 9800.0
+        },
+        {
+         "line": 2,
+         "description": "Port handling, Felixstowe",
+         "quantity": 1,
+         "unitPrice": 2640.0,
+         "amount": 2640.0
+        },
+        {
+         "line": 3,
+         "description": "Customs clearance",
+         "quantity": 1,
+         "unitPrice": 1850.0,
+         "amount": 1850.0
+        },
+        {
+         "line": 4,
+         "description": "Freight surcharge, September",
+         "quantity": 1,
+         "unitPrice": 1000.0,
+         "amount": 1000.0
+        },
+        {
+         "line": 5,
+         "description": "Pallet storage, 12 days",
+         "quantity": 12,
+         "unitPrice": 62.0,
+         "amount": 744.0
+        },
+        {
+         "line": 6,
+         "description": "Tail-lift delivery",
+         "quantity": 1,
+         "unitPrice": 185.0,
+         "amount": 185.0
+        }
+       ],
+       "total": 16219.0
+      }
+     ]
+    },
+    "count": 3
+   },
+   "cost": {
+    "usd": 0.008,
+    "breakdown": {
+     "inference": 0.0,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.008
+    }
+   }
+  },
+  {
+   "id": 4,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:00:02.254Z",
+   "type": "child_run_started",
+   "stepId": "reconcile_vendor-1",
+   "stepName": "reconcile_vendor",
+   "stepType": "child_run",
+   "childRunId": "run_ecd7527594fb",
+   "input": {
+    "client": "brightwater",
+    "vendorId": "v0412",
+    "vendorName": "Calder Office Supplies Ltd",
+    "ledgerInvoices": [
+     {
+      "invoiceNumber": "INV-CO-20931",
+      "vendorId": "v0412",
+      "issueDate": "2026-09-28",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Desk chair, mesh, task",
+        "quantity": 5,
+        "unitPrice": 21.42,
+        "amount": 107.1
+       },
+       {
+        "line": 2,
+        "description": "Shredder bags (roll of 50)",
+        "quantity": 20,
+        "unitPrice": 12.15,
+        "amount": 243.0
+       },
+       {
+        "line": 3,
+        "description": "Whiteboard markers (pack of 12)",
+        "quantity": 2,
+        "unitPrice": 100.72,
+        "amount": 201.44
+       },
+       {
+        "line": 4,
+        "description": "Lever arch files (pack of 10)",
+        "quantity": 2,
+        "unitPrice": 28.84,
+        "amount": 57.68
+       },
+       {
+        "line": 5,
+        "description": "Ergonomic footrest",
+        "quantity": 6,
+        "unitPrice": 20.75,
+        "amount": 124.5
+       },
+       {
+        "line": 6,
+        "description": "A4 copier paper, 80gsm (box of 5 reams)",
+        "quantity": 20,
+        "unitPrice": 35.0,
+        "amount": 700.0
+       },
+       {
+        "line": 7,
+        "description": "Desk lamp, LED",
+        "quantity": 10,
+        "unitPrice": 34.86,
+        "amount": 348.6
+       }
+      ],
+      "total": 1782.32
+     },
+     {
+      "invoiceNumber": "INV-CO-20944",
+      "vendorId": "v0412",
+      "issueDate": "2026-09-30",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Desk lamp, LED",
+        "quantity": 12,
+        "unitPrice": 100.98,
+        "amount": 1211.76
+       },
+       {
+        "line": 2,
+        "description": "Desk chair, mesh, task",
+        "quantity": 10,
+        "unitPrice": 96.3,
+        "amount": 963.0
+       },
+       {
+        "line": 3,
+        "description": "Monitor arm, dual",
+        "quantity": 10,
+        "unitPrice": 82.88,
+        "amount": 828.8
+       },
+       {
+        "line": 4,
+        "description": "Archive boxes (pack of 10)",
+        "quantity": 6,
+        "unitPrice": 43.89,
+        "amount": 263.34
+       },
+       {
+        "line": 5,
+        "description": "Hand sanitiser refill, 5L",
+        "quantity": 4,
+        "unitPrice": 81.13,
+        "amount": 324.52
+       },
+       {
+        "line": 6,
+        "description": "Printer maintenance visit",
+        "quantity": 4,
+        "unitPrice": 79.28,
+        "amount": 317.12
+       },
+       {
+        "line": 7,
+        "description": "Label printer tape, 24mm",
+        "quantity": 1,
+        "unitPrice": 21.63,
+        "amount": 21.63
+       }
+      ],
+      "total": 3930.17
+     }
+    ],
+    "tolerance": {
+     "mode": "line",
+     "pct": 0.5
+    }
+   }
+  },
+  {
+   "id": 5,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:00:02.349Z",
+   "type": "child_run_started",
+   "stepId": "reconcile_vendor-2",
+   "stepName": "reconcile_vendor",
+   "stepType": "child_run",
+   "childRunId": "run_6c271048e40c",
+   "input": {
+    "client": "brightwater",
+    "vendorId": "v0977",
+    "vendorName": "Harbourline Haulage BV",
+    "ledgerInvoices": [
+     {
+      "invoiceNumber": "INV-HH-2609-031",
+      "vendorId": "v0977",
+      "issueDate": "2026-09-30",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Linehaul Felixstowe to Manchester, 6 loads",
+        "quantity": 6,
+        "unitPrice": 1633.33,
+        "amount": 9800.0
+       },
+       {
+        "line": 2,
+        "description": "Port handling, Felixstowe",
+        "quantity": 1,
+        "unitPrice": 2640.0,
+        "amount": 2640.0
+       },
+       {
+        "line": 3,
+        "description": "Customs clearance",
+        "quantity": 1,
+        "unitPrice": 1850.0,
+        "amount": 1850.0
+       },
+       {
+        "line": 4,
+        "description": "Freight surcharge, September",
+        "quantity": 1,
+        "unitPrice": 1000.0,
+        "amount": 1000.0
+       },
+       {
+        "line": 5,
+        "description": "Pallet storage, 12 days",
+        "quantity": 12,
+        "unitPrice": 62.0,
+        "amount": 744.0
+       },
+       {
+        "line": 6,
+        "description": "Tail-lift delivery",
+        "quantity": 1,
+        "unitPrice": 185.0,
+        "amount": 185.0
+       }
+      ],
+      "total": 16219.0
+     }
+    ],
+    "tolerance": {
+     "mode": "line",
+     "pct": 0.5
+    }
+   }
+  },
+  {
+   "id": 6,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:03:03.291Z",
+   "type": "child_run_completed",
+   "stepId": "reconcile_vendor-1",
+   "stepName": "reconcile_vendor",
+   "stepType": "child_run",
+   "childRunId": "run_ecd7527594fb",
+   "status": "completed",
+   "output": {
+    "vendorId": "v0412",
+    "status": "reconciled",
+    "invoices": [
+     "INV-CO-20931",
+     "INV-CO-20944"
+    ],
+    "matched": 14,
+    "mismatched": 0
+   }
+  },
+  {
+   "id": 7,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:04:11.110Z",
+   "type": "child_run_completed",
+   "stepId": "reconcile_vendor-2",
+   "stepName": "reconcile_vendor",
+   "stepType": "child_run",
+   "childRunId": "run_6c271048e40c",
+   "status": "completed",
+   "output": {
+    "vendorId": "v0977",
+    "status": "needs_review",
+    "invoices": [
+     "INV-HH-2609-031"
+    ],
+    "matched": 5,
+    "mismatched": 1
+   }
+  },
+  {
+   "id": 8,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:04:11.215Z",
+   "type": "step_started",
+   "stepId": "notify_finance_team-1",
+   "stepName": "notify_finance_team",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "channel": "#finance-ap-brightwater",
+    "message": "1 vendor(s) need review before posting: v0977. Reply in the platform within 30 min or matched vendors post automatically.",
+    "needsReview": [
+     "v0977"
+    ],
+    "runLink": "/workflows/invoice-reconciliation-brightwater-20261006/runs/495db021-ac8d-4a7e-94d1-734c7eab475c"
+   }
+  },
+  {
+   "id": 9,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:04:11.919Z",
+   "type": "step_completed",
+   "stepId": "notify_finance_team-1",
+   "stepName": "notify_finance_team",
+   "stepType": "task",
+   "attempt": 1,
+   "output": {
+    "ok": true,
+    "messageTs": "1791517046.722891"
+   },
+   "cost": {
+    "usd": 0.0004,
+    "breakdown": {
+     "inference": 0.0,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.0004
+    }
+   }
+  },
+  {
+   "id": 10,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:04:12.051Z",
+   "type": "waiting_for_human",
+   "stepId": "review_decision-1",
+   "stepName": "review_decision",
+   "stepType": "human_review",
+   "question": "Some vendors need review. Post now, or hold them?",
+   "options": [
+    "post_all",
+    "post_matched_only",
+    "hold_all"
+   ],
+   "assignedTo": "finance-ap@brightwater.example",
+   "timeoutSeconds": 1800,
+   "onTimeout": "post_matched_only"
+  },
+  {
+   "id": 11,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:17:38.051Z",
+   "type": "human_decision",
+   "stepId": "review_decision-1",
+   "stepName": "review_decision",
+   "stepType": "human_review",
+   "decision": "post_matched_only",
+   "decidedBy": "m.okafor@brightwater.example",
+   "note": "Post the matched vendors. Hold the rest until we've looked."
+  },
+  {
+   "id": 12,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:17:38.189Z",
+   "type": "step_started",
+   "stepId": "post_ledger_entries-1",
+   "stepName": "post_ledger_entries",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "client": "brightwater",
+    "period": "2026-09",
+    "invoices": [
+     "INV-CO-20931",
+     "INV-CO-20944"
+    ],
+    "held": [
+     "v0977"
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:17:39.715Z",
+   "type": "step_attempt_failed",
+   "stepId": "post_ledger_entries-1",
+   "stepName": "post_ledger_entries",
+   "stepType": "task",
+   "attempt": 1,
+   "error": {
+    "type": "LedgerUnavailable",
+    "message": "ledger API returned 503 Service Unavailable"
+   },
+   "willRetry": true,
+   "retryInSeconds": 5,
+   "cost": {
+    "usd": 0.003,
+    "breakdown": {
+     "inference": 0.0,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.003
+    }
+   }
+  },
+  {
+   "id": 14,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:17:44.748Z",
+   "type": "step_started",
+   "stepId": "post_ledger_entries-1",
+   "stepName": "post_ledger_entries",
+   "stepType": "task",
+   "attempt": 2,
+   "input": {
+    "client": "brightwater",
+    "period": "2026-09",
+    "invoices": [
+     "INV-CO-20931",
+     "INV-CO-20944"
+    ],
+    "held": [
+     "v0977"
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:17:46.229Z",
+   "type": "step_completed",
+   "stepId": "post_ledger_entries-1",
+   "stepName": "post_ledger_entries",
+   "stepType": "task",
+   "attempt": 2,
+   "output": {
+    "journalId": "JE-2026-52324",
+    "postedInvoices": [
+     "INV-CO-20931",
+     "INV-CO-20944"
+    ],
+    "held": [
+     "v0977"
+    ]
+   },
+   "cost": {
+    "usd": 0.003,
+    "breakdown": {
+     "inference": 0.0,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.003
+    }
+   }
+  },
+  {
+   "id": 16,
+   "runId": "run_495db021ac8d",
+   "timestamp": "2026-10-06T06:17:46.319Z",
+   "type": "run_completed",
+   "status": "completed",
+   "output": {
+    "period": "2026-09",
+    "decision": "post_matched_only",
+    "posted": [
+     "v0412"
+    ],
+    "needsReview": [
+     "v0977"
+    ],
+    "journalId": "JE-2026-52324"
+   }
+  }
+ ],
+ "agentRuns": {}
+}

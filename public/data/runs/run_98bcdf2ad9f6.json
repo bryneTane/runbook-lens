@@ -1,0 +1,357 @@
+{
+ "runId": "run_98bcdf2ad9f6",
+ "workflow": "reconcile_vendor",
+ "version": "v8",
+ "parentRunId": "run_fe5fca9bf5a7",
+ "events": [
+  {
+   "id": 1,
+   "runId": "run_98bcdf2ad9f6",
+   "timestamp": "2026-10-07T06:00:01.583Z",
+   "type": "run_started",
+   "workflow": "reconcile_vendor",
+   "version": "v8",
+   "parentRunId": "run_fe5fca9bf5a7",
+   "parentStepId": "reconcile_vendor-1",
+   "input": {
+    "client": "brightwater",
+    "vendorId": "v0412",
+    "vendorName": "Calder Office Supplies Ltd",
+    "ledgerInvoices": [
+     {
+      "invoiceNumber": "INV-CO-21002",
+      "vendorId": "v0412",
+      "issueDate": "2026-10-03",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Toner cartridge, black, HL-L8360",
+        "quantity": 6,
+        "unitPrice": 93.63,
+        "amount": 561.78
+       },
+       {
+        "line": 2,
+        "description": "Shredder bags (roll of 50)",
+        "quantity": 1,
+        "unitPrice": 49.66,
+        "amount": 49.66
+       },
+       {
+        "line": 3,
+        "description": "Whiteboard markers (pack of 12)",
+        "quantity": 6,
+        "unitPrice": 56.12,
+        "amount": 336.72
+       },
+       {
+        "line": 4,
+        "description": "Label printer tape, 24mm",
+        "quantity": 10,
+        "unitPrice": 22.97,
+        "amount": 229.7
+       },
+       {
+        "line": 5,
+        "description": "A4 copier paper, 80gsm (box of 5 reams)",
+        "quantity": 1,
+        "unitPrice": 130.41,
+        "amount": 130.41
+       },
+       {
+        "line": 6,
+        "description": "Printer maintenance visit",
+        "quantity": 1,
+        "unitPrice": 89.36,
+        "amount": 89.36
+       }
+      ],
+      "total": 1397.63
+     }
+    ],
+    "tolerance": {
+     "mode": "invoice",
+     "pct": 2.0
+    }
+   }
+  },
+  {
+   "id": 2,
+   "runId": "run_98bcdf2ad9f6",
+   "timestamp": "2026-10-07T06:00:01.688Z",
+   "type": "step_started",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "input": {
+    "agent": "supplier-portal-reader",
+    "agentVersion": "3.3.0",
+    "environment": "web-browser",
+    "task": "Sign in to the Calder Office Supplies Ltd supplier portal, open invoice INV-CO-21002 and extract every line (description, quantity, unit price, amount) and the total.",
+    "vendorId": "v0412",
+    "invoiceNumber": "INV-CO-21002",
+    "outputSchema": "PortalInvoice@2"
+   }
+  },
+  {
+   "id": 3,
+   "runId": "run_98bcdf2ad9f6",
+   "timestamp": "2026-10-07T06:00:59.053Z",
+   "type": "step_completed",
+   "stepId": "run_agent-1",
+   "stepName": "run_agent",
+   "stepType": "agent",
+   "attempt": 1,
+   "output": {
+    "invoice": {
+     "invoiceNumber": "INV-CO-21002",
+     "vendorId": "v0412",
+     "issueDate": "2026-10-03",
+     "currency": "EUR",
+     "lines": [
+      {
+       "line": 1,
+       "description": "Toner cartridge, black, HL-L8360",
+       "quantity": 6,
+       "unitPrice": 93.63,
+       "amount": 561.78
+      },
+      {
+       "line": 2,
+       "description": "Shredder bags (roll of 50)",
+       "quantity": 1,
+       "unitPrice": 49.66,
+       "amount": 49.66
+      },
+      {
+       "line": 3,
+       "description": "Whiteboard markers (pack of 12)",
+       "quantity": 6,
+       "unitPrice": 56.12,
+       "amount": 336.72
+      },
+      {
+       "line": 4,
+       "description": "Label printer tape, 24mm",
+       "quantity": 10,
+       "unitPrice": 22.97,
+       "amount": 229.7
+      },
+      {
+       "line": 5,
+       "description": "A4 copier paper, 80gsm (box of 5 reams)",
+       "quantity": 1,
+       "unitPrice": 130.41,
+       "amount": 130.41
+      },
+      {
+       "line": 6,
+       "description": "Printer maintenance visit",
+       "quantity": 1,
+       "unitPrice": 89.36,
+       "amount": 89.36
+      }
+     ],
+     "total": 1397.63
+    },
+    "source": "INV-CO-21002.pdf"
+   },
+   "cost": {
+    "usd": 0.130724,
+    "breakdown": {
+     "inference": 0.086443,
+     "environment": 0.01721,
+     "proxy": 0.027071,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 96230,
+    "output": 2956
+   },
+   "model": "agent-model-standard",
+   "agentRunId": "ar_d1ee4e1851a5"
+  },
+  {
+   "id": 4,
+   "runId": "run_98bcdf2ad9f6",
+   "timestamp": "2026-10-07T06:00:59.159Z",
+   "type": "step_started",
+   "stepId": "match_invoice_lines-1",
+   "stepName": "match_invoice_lines",
+   "stepType": "task",
+   "attempt": 1,
+   "input": {
+    "vendorId": "v0412",
+    "ledgerInvoices": [
+     "INV-CO-21002"
+    ],
+    "portalInvoices": [
+     {
+      "invoiceNumber": "INV-CO-21002",
+      "vendorId": "v0412",
+      "issueDate": "2026-10-03",
+      "currency": "EUR",
+      "lines": [
+       {
+        "line": 1,
+        "description": "Toner cartridge, black, HL-L8360",
+        "quantity": 6,
+        "unitPrice": 93.63,
+        "amount": 561.78
+       },
+       {
+        "line": 2,
+        "description": "Shredder bags (roll of 50)",
+        "quantity": 1,
+        "unitPrice": 49.66,
+        "amount": 49.66
+       },
+       {
+        "line": 3,
+        "description": "Whiteboard markers (pack of 12)",
+        "quantity": 6,
+        "unitPrice": 56.12,
+        "amount": 336.72
+       },
+       {
+        "line": 4,
+        "description": "Label printer tape, 24mm",
+        "quantity": 10,
+        "unitPrice": 22.97,
+        "amount": 229.7
+       },
+       {
+        "line": 5,
+        "description": "A4 copier paper, 80gsm (box of 5 reams)",
+        "quantity": 1,
+        "unitPrice": 130.41,
+        "amount": 130.41
+       },
+       {
+        "line": 6,
+        "description": "Printer maintenance visit",
+        "quantity": 1,
+        "unitPrice": 89.36,
+        "amount": 89.36
+       }
+      ],
+      "total": 1397.63
+     }
+    ],
+    "tolerance": {
+     "mode": "invoice",
+     "pct": 2.0
+    }
+   }
+  },
+  {
+   "id": 5,
+   "runId": "run_98bcdf2ad9f6",
+   "timestamp": "2026-10-07T06:01:05.225Z",
+   "type": "step_completed",
+   "stepId": "match_invoice_lines-1",
+   "stepName": "match_invoice_lines",
+   "stepType": "task",
+   "attempt": 1,
+   "output": {
+    "vendorId": "v0412",
+    "matched": 6,
+    "mismatched": 0,
+    "discrepancies": [],
+    "status": "reconciled"
+   },
+   "cost": {
+    "usd": 0.014946,
+    "breakdown": {
+     "inference": 0.014946,
+     "environment": 0.0,
+     "proxy": 0.0,
+     "thirdPartyApi": 0.0
+    }
+   },
+   "tokens": {
+    "input": 14167,
+    "output": 1129
+   },
+   "model": "llm-model-small"
+  },
+  {
+   "id": 6,
+   "runId": "run_98bcdf2ad9f6",
+   "timestamp": "2026-10-07T06:01:05.339Z",
+   "type": "run_completed",
+   "status": "completed",
+   "output": {
+    "vendorId": "v0412",
+    "status": "reconciled",
+    "invoices": [
+     "INV-CO-21002"
+    ],
+    "matched": 6,
+    "mismatched": 0
+   }
+  }
+ ],
+ "agentRuns": {
+  "ar_d1ee4e1851a5": {
+   "agentRunId": "ar_d1ee4e1851a5",
+   "url": "/agent-runs/ar_d1ee4e1851a5",
+   "agent": "supplier-portal-reader",
+   "agentVersion": "3.3.0",
+   "environment": "web-browser",
+   "status": "completed",
+   "startedAt": "2026-10-07T06:00:01.688Z",
+   "endedAt": "2026-10-07T06:00:59.053Z",
+   "stepCount": 7,
+   "actions": [
+    {
+     "at": "2026-10-07T06:00:01.688Z",
+     "action": "open_url",
+     "detail": "https://suppliers.calder-office.example/portal/invoices"
+    },
+    {
+     "at": "2026-10-07T06:00:09.936Z",
+     "action": "observe",
+     "detail": "Session restored from saved browser profile; already signed in"
+    },
+    {
+     "at": "2026-10-07T06:00:15.214Z",
+     "action": "click",
+     "detail": "Invoices > October 2026"
+    },
+    {
+     "at": "2026-10-07T06:00:24.875Z",
+     "action": "click",
+     "detail": "Open INV-CO-21002"
+    },
+    {
+     "at": "2026-10-07T06:00:32.872Z",
+     "action": "download",
+     "detail": "INV-CO-21002.pdf"
+    },
+    {
+     "at": "2026-10-07T06:00:37.997Z",
+     "action": "extract",
+     "detail": "Read 6 lines, invoice total 1397.63 EUR"
+    },
+    {
+     "at": "2026-10-07T06:00:56.453Z",
+     "action": "finish",
+     "detail": "Returned structured invoice"
+    }
+   ],
+   "output": {
+    "invoiceNumber": "INV-CO-21002",
+    "total": 1397.63,
+    "lineCount": 6
+   },
+   "error": null,
+   "runId": "run_98bcdf2ad9f6",
+   "stepId": "run_agent-1",
+   "attempt": 1
+  }
+ }
+}
