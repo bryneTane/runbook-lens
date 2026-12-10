@@ -1,6 +1,6 @@
 import { Fragment, useState } from "react";
 import { durationMs, formatDuration, formatUsd } from "../../domain/format";
-import { attention, childTree, needsAttention, totalCost, type RunTree } from "../../domain/runTree";
+import { attention, childTree, needsAttention, stepCostUsd, type RunTree } from "../../domain/runTree";
 import type { Step } from "../../domain/runView";
 import { KindTag } from "../../ui/KindTag";
 import { StatusBadge } from "../../ui/StatusBadge";
@@ -62,8 +62,18 @@ function StepRows({ tree, depth, onlyAttention }: { tree: RunTree; depth: number
         .filter((s) => needsAttention(tree, s))
         .sort((a, b) => Number(b.status === "failed") - Number(a.status === "failed"))
     : tree.view.steps;
+  // Steps sharing a name (one per batch, one per vendor) are told apart by their id.
+  const nameCounts = new Map<string, number>();
+  for (const s of tree.view.steps) nameCounts.set(s.name, (nameCounts.get(s.name) ?? 0) + 1);
   return steps.map((step) => (
-    <StepRow key={step.stepId} tree={tree} step={step} depth={depth} onlyAttention={onlyAttention} />
+    <StepRow
+      key={step.stepId}
+      tree={tree}
+      step={step}
+      depth={depth}
+      onlyAttention={onlyAttention}
+      showId={(nameCounts.get(step.name) ?? 0) > 1}
+    />
   ));
 }
 
@@ -72,18 +82,20 @@ function StepRow({
   step,
   depth,
   onlyAttention,
+  showId,
 }: {
   tree: RunTree;
   step: Step;
   depth: number;
   onlyAttention: boolean;
+  showId: boolean;
 }) {
   const { selected, select } = useRunSearchParams();
   const key = stepKey(tree.view.runId, step.stepId);
   const child = childTree(tree, step.childRunId);
   const [open, setOpen] = useState(false);
   const expanded = open || (onlyAttention && child !== undefined);
-  const cost = child ? totalCost(child).usd : step.costUsd;
+  const cost = stepCostUsd(tree, step);
 
   return (
     <Fragment>
@@ -105,9 +117,9 @@ function StepRow({
               {step.name}
             </button>
             <KindTag type={step.type} />
-            {step.stepId !== step.name && <code className={styles.stepId}>{step.stepId}</code>}
+            {showId && <code className={styles.stepId}>{step.stepId}</code>}
           </div>
-          {step.error && step.status !== "completed" && (
+          {step.error && (
             <div className={styles.error}>
               {step.error.type}: {step.error.message}
             </div>
@@ -119,7 +131,7 @@ function StepRow({
         <td className={`num ${step.attempts.length > 1 ? styles.retried : ""}`}>{step.attempts.length || "–"}</td>
         <td className="num">{formatDuration(durationMs(step.startedAt, step.endedAt))}</td>
         <td className="num" title={child ? "Includes the child run" : undefined}>
-          {formatUsd(cost)}
+          {cost === null ? "–" : formatUsd(cost)}
         </td>
       </tr>
       {child && expanded && <StepRows tree={child} depth={depth + 1} onlyAttention={onlyAttention} />}

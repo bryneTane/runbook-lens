@@ -52,3 +52,6 @@
   color: var(--retried);
   font-weight: 600;
 }
+.amounts {
+  font-variant-numeric: tabular-nums;
+}

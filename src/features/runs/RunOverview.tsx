@@ -76,7 +76,7 @@ function DiscrepancyItem({ discrepancy: d }: { discrepancy: Discrepancy }) {
       <p>
         <strong>{d.vendorId}</strong> · <code>{d.invoiceNumber}</code> line {d.line}, {d.description}
       </p>
-      <p className="num">
+      <p className={styles.amounts}>
         Supplier {amount.format(d.portalAmount)} · ledger {amount.format(d.ledgerAmount)} · difference{" "}
         {amount.format(d.difference)}
       </p>

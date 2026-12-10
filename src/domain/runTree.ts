@@ -53,3 +53,13 @@ export function needsAttention(tree: RunTree, step: Step): boolean {
   const child = childTree(tree, step.childRunId);
   return child !== undefined && child.view.steps.some((s) => needsAttention(child, s));
 }
+
+/**
+ * What a step cost: a child run step costs its whole child run, a step with attempts costs their sum, and a step
+ * that reported no cost (a human review) has none rather than zero.
+ */
+export function stepCostUsd(tree: RunTree, step: Step): number | null {
+  const child = childTree(tree, step.childRunId);
+  if (child) return totalCost(child).usd;
+  return step.attempts.length > 0 ? step.costUsd : null;
+}

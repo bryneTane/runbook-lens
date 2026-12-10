@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attention, totalCost } from "./runTree";
+import { attention, stepCostUsd, totalCost } from "./runTree";
 import { recorded, treeOf } from "./testRuns";
 
 const { v7, v7Calder, v7Harbourline, v8, v8Calder, v8Harbourline, nightly } = recorded;
@@ -26,4 +26,11 @@ describe("run tree", () => {
   it("surfaces the failed batches of the nightly run", () => {
     expect(attention(treeOf(nightly)).failedSteps).toBe(6);
   });
+});
+
+it("costs a child run step as its whole child run, and leaves a human review without a cost", () => {
+  const tree = treeOf(v7, v7Calder, v7Harbourline);
+  const cost = (name: string) => tree.view.steps.filter((s) => s.name === name).map((s) => stepCostUsd(tree, s));
+  expect(cost("reconcile_vendor").map((c) => c?.toFixed(4))).toEqual(["0.4535", "0.3340"]);
+  expect(cost("review_decision")).toEqual([null]);
 });
