@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import styles from "./Modal.module.css";
 
@@ -43,8 +44,8 @@ export function Modal({
             </h2>
             {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           </div>
-          <button type="button" className={styles.close} onClick={onClose}>
-            Close
+          <button type="button" className={`${styles.close} with-icon`} onClick={onClose}>
+            <X size={14} aria-hidden /> Close
           </button>
         </header>
         <div className={styles.body}>{children}</div>

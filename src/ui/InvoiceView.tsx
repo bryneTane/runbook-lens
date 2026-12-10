@@ -1,3 +1,4 @@
+import { FileText } from "lucide-react";
 import { createContext, useContext, useState } from "react";
 import type { Invoice } from "../types/evals";
 import { Modal } from "./Modal";
@@ -21,8 +22,8 @@ export function InvoiceView({ invoice, source }: { invoice: Invoice; source?: st
         <span className="num">{money(invoice, invoice.total)}</span>
         {flagged && <span className={styles.flag}> · line {[...flagged].join(", ")} in discrepancy</span>}
       </span>
-      <button type="button" className={styles.open} onClick={() => setOpen(true)}>
-        View invoice
+      <button type="button" className={`${styles.open} with-icon`} onClick={() => setOpen(true)}>
+        <FileText size={14} aria-hidden /> View invoice
       </button>
       {open && (
         <Modal

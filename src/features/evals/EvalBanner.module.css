@@ -7,3 +7,7 @@
 .banner strong {
   color: var(--failed);
 }
+.icon {
+  vertical-align: -3px;
+  margin-right: var(--space-1);
+}

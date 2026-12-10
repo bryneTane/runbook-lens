@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import { durationMs, formatDuration, formatTime, formatUsd } from "../../domain/format";
 import type { RunTree } from "../../domain/runTree";
@@ -25,7 +26,9 @@ export function StepDetail({ tree, step }: { tree: RunTree; step: Step }) {
       </p>
       {step.childRunId && (
         <p>
-          <Link to={`/runs/${step.childRunId}`}>Open the child run</Link>
+          <Link to={`/runs/${step.childRunId}`} className="with-icon">
+            Open the child run <ArrowUpRight size={14} aria-hidden />
+          </Link>
         </p>
       )}
 

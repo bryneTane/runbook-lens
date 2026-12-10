@@ -1,3 +1,4 @@
+import { TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
 import { failedMetrics, missedCases } from "../../domain/evals";
 import { useRunEvals } from "./useRunEvals";
@@ -11,6 +12,7 @@ export function EvalBanner({ runId }: { runId: string }) {
   const metrics = failedMetrics(experiment).map((m) => `${m.name} ${m.value}, needs ${m.threshold}`);
   return (
     <p role="alert" className={styles.banner}>
+      <TriangleAlert size={16} aria-hidden className={styles.icon} />
       <strong>
         {workflow} {version} failed its evals.
       </strong>{" "}

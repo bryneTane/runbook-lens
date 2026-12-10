@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { Fragment, useState } from "react";
 import { durationMs, formatDuration, formatUsd } from "../../domain/format";
 import { attention, childTree, needsAttention, stepCostUsd, type RunTree } from "../../domain/runTree";
@@ -110,7 +111,7 @@ function StepRow({
                 aria-label={`${expanded ? "Hide" : "Show"} the steps of child run ${child.view.runId}`}
                 onClick={() => setOpen(!expanded)}
               >
-                {expanded ? "▾" : "▸"}
+                {expanded ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
               </button>
             )}
             <button type="button" className={styles.stepName} onClick={() => select(selected === key ? null : key)}>

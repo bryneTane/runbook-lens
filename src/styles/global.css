@@ -76,3 +76,8 @@ thead th {
     animation: none !important;
   }
 }
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

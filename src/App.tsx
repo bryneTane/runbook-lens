@@ -1,3 +1,4 @@
+import { FlaskConical, ListChecks } from "lucide-react";
 import { Navigate, NavLink, Route, Routes } from "react-router";
 import { EvalsPage } from "./features/evals/EvalsPage";
 import { RunListPage } from "./features/runs/RunListPage";
@@ -10,8 +11,12 @@ export function App() {
       <header className={styles.header}>
         <span className={styles.brand}>Runbook Lens</span>
         <nav className={styles.nav} aria-label="Main">
-          <NavLink to="/runs">Runs</NavLink>
-          <NavLink to="/evals">Evals</NavLink>
+          <NavLink to="/runs" className="with-icon">
+            <ListChecks size={16} aria-hidden /> Runs
+          </NavLink>
+          <NavLink to="/evals" className="with-icon">
+            <FlaskConical size={16} aria-hidden /> Evals
+          </NavLink>
         </nav>
       </header>
       <main className={styles.main}>
