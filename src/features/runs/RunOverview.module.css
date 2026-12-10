@@ -1,0 +1,54 @@
+.overview {
+  display: grid;
+}
+.title {
+  font-size: var(--text-md);
+  font-weight: 600;
+  padding-bottom: var(--space-3);
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+.discrepancy {
+  display: grid;
+  gap: var(--space-1);
+}
+.note {
+  margin: 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--waiting);
+  color: var(--text-muted);
+}
+.costs {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+}
+.costs dt {
+  color: var(--text-muted);
+}
+.costs dd {
+  margin: 0;
+}
+.costRow {
+  display: contents;
+}
+.muted {
+  color: var(--text-muted);
+}
+.ok {
+  color: var(--ok);
+}
+.failed {
+  color: var(--failed);
+  font-weight: 600;
+}
+.retried {
+  color: var(--retried);
+  font-weight: 600;
+}

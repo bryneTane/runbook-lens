@@ -6,17 +6,20 @@ import { App } from "../../App";
 import { renderAt } from "../../test/render";
 
 describe("run page", () => {
-  it("answers why v0977 was flagged and what the run cost, from the summary down to the discrepancy", async () => {
+  it("answers why v0977 was flagged and what the run cost, from the overview down to the discrepancy", async () => {
     const user = userEvent.setup();
     renderAt("/runs/run_495db021ac8d", <App />);
 
-    expect(await screen.findByText("$0.8019")).toBeTruthy();
-    expect(screen.getByText(/Includes 2 child runs/)).toBeTruthy();
-    const discrepancies = screen.getByRole("article", { name: "Amounts that did not match" });
-    expect(within(discrepancies).getByText("No, sent for review")).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "invoice_reconciliation v7" })).toBeTruthy();
+    expect(screen.getByText(/incl\. 2 child runs/)).toBeTruthy();
+    const overview = screen.getByRole("complementary", { name: "Run overview" });
+    const discrepancies = within(overview).getByRole("region", { name: "Amounts that did not match" });
+    expect(within(discrepancies).getByText("Outside tolerance, sent for review")).toBeTruthy();
     expect(within(discrepancies).getByText(/Freight surcharge, September/)).toBeTruthy();
-    const decision = screen.getByRole("article", { name: "Human decision" });
+    const decision = within(overview).getByRole("region", { name: "Human decision" });
     expect(within(decision).getByText("post_matched_only")).toBeTruthy();
+    const cost = within(overview).getByRole("region", { name: "Cost" });
+    expect(within(cost).getByText("$0.8019")).toBeTruthy();
 
     await user.click(screen.getByRole("button", { name: /Show the steps of child run run_6c271048e40c/ }));
     await user.click(screen.getByRole("button", { name: "match_invoice_lines" }));
@@ -51,11 +54,11 @@ describe("run page", () => {
   it("warns that a green v8 run comes from a version that failed its evals", async () => {
     renderAt("/runs/run_fe5fca9bf5a7", <App />);
     const alert = await screen.findByRole("alert");
-    const discrepancies = screen.getByRole("article", { name: "Amounts that did not match" });
-    expect(within(discrepancies).getByText(/posted without asking anyone/)).toBeTruthy();
-    expect(within(discrepancies).getByText(/19.67% of the line/)).toBeTruthy();
     expect(alert.textContent).toMatch(/v8 failed its evals/);
-    expect(alert.textContent).toMatch(/discrepancy_recall is 0, needs 1/);
+    expect(alert.textContent).toMatch(/discrepancy_recall 0, needs 1/);
+    const discrepancies = screen.getByRole("region", { name: "Amounts that did not match" });
+    expect(within(discrepancies).getByText("Posted without asking anyone.")).toBeTruthy();
+    expect(within(discrepancies).getByText(/19\.67% of the line/)).toBeTruthy();
   });
 
   it("says so when the run does not exist", async () => {

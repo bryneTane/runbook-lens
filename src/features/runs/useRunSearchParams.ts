@@ -26,3 +26,9 @@ export function useRunSearchParams() {
 }
 
 export const stepKey = (runId: string, stepId: string) => `${runId}:${stepId}`;
+
+export function parseStepKey(key: string | null): { runId: string; stepId: string } | null {
+  const separator = key?.indexOf(":") ?? -1;
+  if (key === null || separator < 0) return null;
+  return { runId: key.slice(0, separator), stepId: key.slice(separator + 1) };
+}
