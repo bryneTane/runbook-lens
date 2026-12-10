@@ -1,0 +1,59 @@
+/*
+ * Design tokens. A workflow console: calm neutrals, one accent for what can be clicked, and colours that only
+ * ever mean a state (how a step ended) or a kind (what a step is). Status is never shown by colour alone.
+ * Light and dark follow the operating system (light-dark()).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces and text */
+  --bg: light-dark(#f6f7f9, #0e1116);
+  --surface: light-dark(#ffffff, #161a21);
+  --surface-sunken: light-dark(#eef0f3, #11151b);
+  --border: light-dark(#dfe3e8, #262c36);
+  --border-strong: light-dark(#c4cad3, #39414d);
+  --text: light-dark(#1b2129, #e4e8ee);
+  --text-muted: light-dark(#5b6573, #98a2b0);
+  --text-faint: light-dark(#8a93a0, #6b7482);
+
+  /* What can be clicked, and what is selected */
+  --accent: light-dark(#2357c6, #7aa2f7);
+  --accent-soft: light-dark(#e6edfb, #1b2640);
+
+  /* States: how a step or a run ended */
+  --ok: light-dark(#1d7a46, #5fcf8b);
+  --ok-soft: light-dark(#e3f4ea, #132a1d);
+  --failed: light-dark(#c0362c, #ff8478);
+  --failed-soft: light-dark(#fbe8e6, #351816);
+  --retried: light-dark(#a35d00, #e9b15a);
+  --retried-soft: light-dark(#fcf0dc, #30240f);
+  --waiting: light-dark(#7a3fb0, #c99cf2);
+  --waiting-soft: light-dark(#f2eafa, #2a1c38);
+  --running: var(--accent);
+  --running-soft: var(--accent-soft);
+
+  /* Kinds: what a step is */
+  --kind-agent: light-dark(#0f7b74, #4fd1c5);
+  --kind-task: var(--text-muted);
+  --kind-child: light-dark(#3a55c4, #8ea2ff);
+  --kind-human: var(--waiting);
+
+  /* Type */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+
+  /* Space, shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 6px;
+  --radius-pill: 999px;
+}
