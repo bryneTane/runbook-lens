@@ -1,0 +1,17 @@
+.failed {
+  background: var(--failed-soft);
+  color: var(--text);
+  border: 1px solid var(--failed);
+  border-left-width: 4px;
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+}
+.failed strong {
+  color: var(--failed);
+}
+.passed {
+  color: var(--ok);
+}
+.none {
+  color: var(--text-faint);
+}

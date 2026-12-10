@@ -14,4 +14,6 @@ it("lists top-level runs with what a completed status hides and the cost includi
   expect(rows).toHaveLength(4);
   const v7 = rows.find((r) => r.textContent?.includes("run_495db021ac8d"))!;
   expect(await within(v7).findByText("$0.8019")).toBeTruthy();
+  const v8 = rows.find((r) => r.textContent?.includes("run_fe5fca9bf5a7"))!;
+  expect(await within(v8).findByText("v8 failed its evals")).toBeTruthy();
 });

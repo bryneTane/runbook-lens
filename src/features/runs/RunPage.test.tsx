@@ -44,6 +44,13 @@ describe("run page", () => {
     expect(within(detail).getAllByText(/\$0\.0896/).length).toBeGreaterThan(0);
   });
 
+  it("warns that a green v8 run comes from a version that failed its evals", async () => {
+    renderAt("/runs/run_fe5fca9bf5a7", <App />);
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toMatch(/v8 failed its evals/);
+    expect(alert.textContent).toMatch(/discrepancy_recall is 0, needs 1/);
+  });
+
   it("says so when the run does not exist", async () => {
     renderAt("/runs/run_nope", <App />);
     expect(await screen.findByRole("alert")).toBeTruthy();

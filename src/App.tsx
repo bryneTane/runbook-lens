@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from "react-router";
+import { EvalsPage } from "./features/evals/EvalsPage";
 import { RunListPage } from "./features/runs/RunListPage";
 import { RunPage } from "./features/runs/RunPage";
 import styles from "./App.module.css";
@@ -12,12 +13,14 @@ export function App() {
           <NavLink to="/" end>
             Runs
           </NavLink>
+          <NavLink to="/evals">Evals</NavLink>
         </nav>
       </header>
       <main className={styles.main}>
         <Routes>
           <Route path="/" element={<RunListPage />} />
           <Route path="/runs/:runId" element={<RunPage />} />
+          <Route path="/evals" element={<EvalsPage />} />
           <Route path="*" element={<p>This page does not exist.</p>} />
         </Routes>
       </main>

@@ -1,6 +1,7 @@
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
-import { runListQuery, runTreeQuery } from "../../api/queries";
+import { evalsQuery, runListQuery, runTreeQuery } from "../../api/queries";
+import { experimentFor } from "../../domain/evals";
 import { formatTime, formatUsd } from "../../domain/format";
 import { attention, totalCost } from "../../domain/runTree";
 import type { RunListEntry } from "../../types/events";
@@ -30,6 +31,7 @@ function RunTable({ runs }: { runs: RunListEntry[] }) {
   const client = useQueryClient();
   const roots = runs.filter((r) => r.parentRunId === null).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
   const trees = useQueries({ queries: roots.map((r) => runTreeQuery(client, r.runId)) });
+  const experiments = useQuery(evalsQuery).data?.experiments ?? [];
 
   return (
     <table className={styles.table}>
@@ -64,7 +66,14 @@ function RunTable({ runs }: { runs: RunListEntry[] }) {
               <td>
                 <StatusBadge status={run.status} />
               </td>
-              <td>{a ? <AttentionSummary failed={a.failedSteps} retried={a.retriedSteps} /> : "…"}</td>
+              <td>
+                {experimentFor(experiments, run.workflow, run.version)?.passed === false && (
+                  <div className={styles.failed}>
+                    <strong>{run.version} failed its evals</strong>
+                  </div>
+                )}
+                {a ? <AttentionSummary failed={a.failedSteps} retried={a.retriedSteps} /> : "…"}
+              </td>
               <td className="num">{tree ? formatUsd(totalCost(tree).usd) : "…"}</td>
             </tr>
           );

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { durationMs, formatDuration, formatTime, formatUsd } from "../../domain/format";
 import { attention, flatten, totalCost, type RunTree } from "../../domain/runTree";
+import { EvalBanner } from "../evals/EvalBanner";
 import { DataView } from "../../ui/DataView";
 import { StatusBadge } from "../../ui/StatusBadge";
 import { useRunSearchParams } from "./useRunSearchParams";
@@ -33,6 +34,8 @@ export function RunSummary({ tree }: { tree: RunTree }) {
           </>
         )}
       </p>
+
+      <EvalBanner workflow={run.workflow} version={run.version} />
 
       <div className={styles.cards}>
         <article className={styles.card} aria-labelledby="attention-title">
