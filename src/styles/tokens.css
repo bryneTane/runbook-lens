@@ -1,51 +1,50 @@
 /*
- * Design tokens. A workflow console: calm neutrals, one accent for what can be clicked, and colours that only
- * ever mean a state (how a step ended) or a kind (what a step is). Status is never shown by colour alone.
- * Light and dark follow the operating system (light-dark()).
+ * Design tokens, aligned with H Platform: white surfaces, cool greys, thin borders, pill statuses and a violet
+ * accent for what can be clicked. Colours only ever mean a state (how a step ended) or a kind (what a step is),
+ * and a state is always written out as well. Light and dark follow the operating system (light-dark()).
  */
 :root {
   color-scheme: light dark;
 
   /* Surfaces and text */
-  --bg: light-dark(#f6f7f9, #0e1116);
-  --surface: light-dark(#ffffff, #161a21);
-  --surface-sunken: light-dark(#eef0f3, #11151b);
-  --border: light-dark(#dfe3e8, #262c36);
-  --border-strong: light-dark(#c4cad3, #39414d);
-  --text: light-dark(#1b2129, #e4e8ee);
-  --text-muted: light-dark(#5b6573, #98a2b0);
-  --text-faint: light-dark(#8a93a0, #6b7482);
+  --bg: light-dark(#ffffff, #0d0d12);
+  --surface: light-dark(#ffffff, #16161d);
+  --surface-sunken: light-dark(#f2f2f5, #1d1d26);
+  --border: light-dark(#ebebf1, #2a2a35);
+  --border-strong: light-dark(#d8d8e2, #3a3a48);
+  --text: light-dark(#0d0d12, #ececf1);
+  --text-muted: light-dark(#4a4a58, #adadbc);
+  --text-faint: light-dark(#7a7a8a, #7a7a8a);
 
   /* What can be clicked, and what is selected */
-  --accent: light-dark(#2357c6, #7aa2f7);
-  --accent-soft: light-dark(#e6edfb, #1b2640);
+  --accent: light-dark(#5b3fd9, #a594ff);
+  --accent-soft: light-dark(#f3f0ff, #231d3d);
 
   /* States: how a step or a run ended */
-  --ok: light-dark(#1d7a46, #5fcf8b);
-  --ok-soft: light-dark(#e3f4ea, #132a1d);
-  --failed: light-dark(#c0362c, #ff8478);
-  --failed-soft: light-dark(#fbe8e6, #351816);
-  --retried: light-dark(#a35d00, #e9b15a);
-  --retried-soft: light-dark(#fcf0dc, #30240f);
-  --waiting: light-dark(#7a3fb0, #c99cf2);
-  --waiting-soft: light-dark(#f2eafa, #2a1c38);
-  --running: var(--accent);
-  --running-soft: var(--accent-soft);
+  --ok: light-dark(#1e7a52, #6ecba4);
+  --ok-soft: light-dark(#f0fbf6, #10291d);
+  --failed: light-dark(#c4320a, #ff8a5c);
+  --failed-soft: light-dark(#fff3ee, #33190f);
+  --retried: light-dark(#ad5700, #f7c56e);
+  --retried-soft: light-dark(#fff6e5, #2e220c);
+  --waiting: light-dark(#cd1d8d, #f2a6d5);
+  --waiting-soft: light-dark(#fff0f9, #33122a);
+  --running: light-dark(#1a6bbf, #84baf0);
+  --running-soft: light-dark(#f0f7ff, #0f2440);
 
   /* Kinds: what a step is */
-  --kind-agent: light-dark(#0f7b74, #4fd1c5);
-  --kind-task: var(--text-muted);
-  --kind-child: light-dark(#3a55c4, #8ea2ff);
+  --kind-agent: var(--accent);
+  --kind-task: var(--text-faint);
+  --kind-child: var(--running);
   --kind-human: var(--waiting);
 
   /* Type */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --text-xs: 12px;
   --text-sm: 13px;
   --text-md: 14px;
   --text-lg: 16px;
-  --text-xl: 20px;
 
   /* Space, shape */
   --space-1: 4px;

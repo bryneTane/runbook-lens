@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-width: 0;
 }
 .toolbar {
@@ -11,7 +11,8 @@
   gap: var(--space-3);
 }
 .title {
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
+  font-weight: 600;
 }
 .filters {
   display: flex;
@@ -20,8 +21,9 @@
 .filters button {
   border: 1px solid var(--border-strong);
   background: var(--surface);
-  border-radius: var(--radius);
-  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  padding: 2px var(--space-3);
+  font-size: var(--text-sm);
 }
 .filters button[aria-pressed="true"] {
   background: var(--accent-soft);
@@ -31,26 +33,9 @@
 }
 .scroll {
   overflow-x: auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
 }
 .table {
   width: 100%;
-  border-collapse: collapse;
-}
-.table th,
-.table td {
-  padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-}
-.table th {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
 }
 .selected {
   background: var(--accent-soft);
@@ -73,10 +58,10 @@
 }
 .toggle {
   background: none;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   padding: 0;
   line-height: 1;
 }

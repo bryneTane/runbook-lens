@@ -1,5 +1,6 @@
 .title {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 .client {
   color: var(--text-muted);
@@ -7,23 +8,6 @@
 }
 .table {
   width: 100%;
-  border-collapse: collapse;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-.table th,
-.table td {
-  text-align: left;
-  padding: var(--space-3);
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-.table th {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
 }
 .runLink {
   font-weight: 600;
