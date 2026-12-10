@@ -43,6 +43,17 @@ describe("run page", () => {
     expect(within(rows[0]!).getByText("Failed")).toBeTruthy();
   });
 
+  it("leads back to the run list and the parent run, with Runs as the current section", async () => {
+    renderAt("/runs/run_6c271048e40c", <App />);
+    const trail = await screen.findByRole("navigation", { name: "Breadcrumb" });
+    expect(within(trail).getByRole("link", { name: "Runs" }).getAttribute("href")).toBe("/runs");
+    expect(within(trail).getByRole("link", { name: "invoice_reconciliation v7" }).getAttribute("href")).toBe(
+      "/runs/run_495db021ac8d",
+    );
+    const main = screen.getByRole("navigation", { name: "Main" });
+    expect(within(main).getByRole("link", { name: "Runs" }).getAttribute("aria-current")).toBe("page");
+  });
+
   it("shows each attempt of a retried agent step with its error, cost and what the agent did", async () => {
     renderAt("/runs/run_6c271048e40c?step=run_6c271048e40c:run_agent-1", <App />);
     const detail = await screen.findByRole("complementary", { name: "run_agent" });

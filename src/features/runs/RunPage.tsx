@@ -4,6 +4,7 @@ import { runTreeQuery } from "../../api/queries";
 import { findRun, type RunTree } from "../../domain/runTree";
 import { QueryState } from "../../ui/QueryState";
 import { EvalBanner } from "../evals/EvalBanner";
+import { RunBreadcrumb } from "./RunBreadcrumb";
 import { RunHeader } from "./RunHeader";
 import { RunOverview } from "./RunOverview";
 import { StepDetail } from "./StepDetail";
@@ -20,6 +21,7 @@ export function RunPage() {
     <QueryState query={tree}>
       {(t) => (
         <div className={styles.page}>
+          <RunBreadcrumb runId={t.view.runId} />
           <RunHeader tree={t} />
           <EvalBanner workflow={t.view.workflow} version={t.view.version} />
           <div className={styles.split}>
