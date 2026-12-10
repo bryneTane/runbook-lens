@@ -1,10 +1,13 @@
 import { Link } from "react-router";
-import { findDiscrepancies, hasHumanReview, type Discrepancy } from "../../domain/discrepancies";
+import { findDiscrepancies, type Discrepancy } from "../../domain/discrepancies";
+import { caseFailuresInRun, type CaseFailure } from "../../domain/evals";
 import { formatTime, formatUsd } from "../../domain/format";
 import { attention, flatten, totalCost, type RunTree } from "../../domain/runTree";
 import { DataView } from "../../ui/DataView";
 import { Section } from "../../ui/Section";
-import { useEvalExperiment } from "../evals/useEvalExperiment";
+import type { Cost } from "../../types/events";
+import { useRunEvals } from "../evals/useRunEvals";
+import { stepKey, useRunSearchParams } from "./useRunSearchParams";
 import styles from "./RunOverview.module.css";
 
 const amount = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -17,6 +20,8 @@ export function RunOverview({ tree }: { tree: RunTree }) {
 
   return (
     <div className={styles.overview}>
+      <EvalSection tree={tree} />
+
       {discrepancies.length > 0 && (
         <Section title="Amounts that did not match">
           <ul className={styles.list}>
@@ -24,9 +29,6 @@ export function RunOverview({ tree }: { tree: RunTree }) {
               <DiscrepancyItem key={`${d.runId}-${d.invoiceNumber}-${d.line}`} discrepancy={d} />
             ))}
           </ul>
-          {discrepancies.some((d) => d.withinTolerance) && !hasHumanReview(tree) && (
-            <p className={styles.failed}>Posted without asking anyone.</p>
-          )}
         </Section>
       )}
 
@@ -53,7 +55,6 @@ export function RunOverview({ tree }: { tree: RunTree }) {
       </Section>
 
       <CostSection tree={tree} />
-      <EvalSection workflow={run.workflow} version={run.version} />
 
       <Section title={`What changed in ${run.version}`}>
         <p className={run.changelog ? undefined : styles.muted}>{run.changelog ?? "No changelog recorded."}</p>
@@ -88,8 +89,16 @@ function DiscrepancyItem({ discrepancy: d }: { discrepancy: Discrepancy }) {
   );
 }
 
+const costCategories: Record<keyof Cost["breakdown"], string> = {
+  inference: "Model inference",
+  environment: "Environment",
+  proxy: "Proxy",
+  thirdPartyApi: "Third-party APIs",
+};
+
 function CostSection({ tree }: { tree: RunTree }) {
   const failedAttemptsUsd = attention(tree).failedAttemptsUsd;
+  const { breakdown } = totalCost(tree);
   return (
     <Section title="Cost">
       <dl className={styles.costs}>
@@ -112,20 +121,95 @@ function CostSection({ tree }: { tree: RunTree }) {
           </>
         )}
       </dl>
+      <h4 className={styles.subheading}>By category</h4>
+      <dl className={styles.costs}>
+        {Object.entries(costCategories).map(([key, label]) => (
+          <div key={key} className={styles.costRow}>
+            <dt>{label}</dt>
+            <dd className="num">{formatUsd(breakdown[key as keyof Cost["breakdown"]])}</dd>
+          </div>
+        ))}
+      </dl>
     </Section>
   );
 }
 
-function EvalSection({ workflow, version }: { workflow: string; version: string }) {
-  const experiment = useEvalExperiment(workflow, version);
+function EvalSection({ tree }: { tree: RunTree }) {
+  const evals = useRunEvals(tree.view.runId);
+  if (!evals) {
+    return (
+      <Section title="Evals">
+        <p className={styles.muted}>
+          No eval results for {tree.view.workflow} {tree.view.version}.
+        </p>
+      </Section>
+    );
+  }
+
+  const { experiment, dataset, workflow, version } = evals;
+  const cases = experiment.results.length;
+  const failures = caseFailuresInRun(tree, experiment, dataset);
+  const handled = failures.filter((f) => f.foundIn.length > 0);
+  const elsewhere = failures.filter((f) => f.foundIn.length === 0);
+
   return (
     <Section title="Evals">
-      <p className={experiment ? (experiment.passed ? styles.ok : styles.failed) : styles.muted}>
-        {experiment
-          ? `${version} ${experiment.passed ? "passed" : "failed"} on ${experiment.results.length} test invoices.`
-          : `No eval results for ${version}.`}{" "}
-        {experiment && <Link to="/evals">Compare versions</Link>}
+      {experiment.passed ? (
+        <p className={styles.ok}>
+          {workflow} {version} passed its evals on {cases} test cases.
+        </p>
+      ) : (
+        <p className={styles.failed}>
+          {workflow} {version} failed its evals: {failures.length} of {cases} test cases wrong.
+        </p>
+      )}
+      {handled.length > 0 && (
+        <>
+          <p>This run handled {handled.length === 1 ? "one of them" : `${handled.length} of them`}:</p>
+          <ul className={styles.list}>
+            {handled.map((failure) => (
+              <CaseFailureItem key={failure.caseId} failure={failure} />
+            ))}
+          </ul>
+        </>
+      )}
+      {elsewhere.length > 0 && (
+        <p className={styles.muted}>Not in this run: {elsewhere.map((f) => f.caseId).join(", ")}.</p>
+      )}
+      <p>
+        <Link to="/evals">Compare versions</Link>
       </p>
     </Section>
+  );
+}
+
+const shown = (value: unknown) => (typeof value === "string" ? value : JSON.stringify(value));
+
+function CaseFailureItem({ failure }: { failure: CaseFailure }) {
+  const { select } = useRunSearchParams();
+  return (
+    <li className={styles.discrepancy}>
+      <p>
+        <code>{failure.caseId}</code> · failed {failure.failedChecks.join(", ")}
+      </p>
+      {failure.differences.map((d) => (
+        <p key={d.field} className={styles.amounts}>
+          {d.field}: expected {shown(d.expected)}, got {shown(d.actual)}
+        </p>
+      ))}
+      {failure.foundIn.map(({ run, steps }) => (
+        <p key={run.runId} className={styles.muted}>
+          In {run.workflow} {run.version}:{" "}
+          {steps.map((step, i) => (
+            <span key={step.stepId}>
+              {i > 0 && ", "}
+              <button type="button" className={styles.stepLink} onClick={() => select(stepKey(run.runId, step.stepId))}>
+                {step.name}
+              </button>
+            </span>
+          ))}
+        </p>
+      ))}
+    </li>
   );
 }

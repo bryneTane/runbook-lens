@@ -92,9 +92,21 @@ describe("run page", () => {
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toMatch(/v8 failed its evals/);
     expect(alert.textContent).toMatch(/discrepancy_recall 0, needs 1/);
-    const discrepancies = screen.getByRole("region", { name: "Amounts that did not match" });
-    expect(within(discrepancies).getByText("Posted without asking anyone.")).toBeTruthy();
-    expect(within(discrepancies).getByText(/19\.67% of the line/)).toBeTruthy();
+    const evals = screen.getByRole("region", { name: "Evals" });
+    expect(within(evals).getByText(/failed its evals: 2 of 5 test cases wrong/)).toBeTruthy();
+    expect(within(evals).getByText("needsReview: expected true, got false")).toBeTruthy();
+    expect(within(evals).getByText("Not in this run: INV-HH-2609-031.")).toBeTruthy();
+
+    await userEvent.setup().click(within(evals).getByRole("button", { name: "match_invoice_lines" }));
+    expect(screen.getByRole("tabpanel", { name: "match_invoice_lines" })).toBeTruthy();
+  });
+
+  it("applies the parent's evals to a child run, and splits its cost by category", async () => {
+    renderAt("/runs/run_0dbcb3f3e093", <App />);
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toMatch(/invoice_reconciliation v8 failed its evals/);
+    const cost = screen.getByRole("region", { name: "Cost" });
+    expect(within(cost).getByText("Model inference")).toBeTruthy();
   });
 
   it("says so when the run does not exist", async () => {

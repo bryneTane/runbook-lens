@@ -46,7 +46,3 @@ export function findDiscrepancies(tree: RunTree): Discrepancy[] {
     }),
   );
 }
-
-/** Whether anyone was asked before the run acted: a decision with no human review step was automatic. */
-export const hasHumanReview = (tree: RunTree) =>
-  flatten(tree).some((run) => run.steps.some((s) => s.type === "human_review"));

@@ -1,17 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { runListQuery } from "../../api/queries";
-import type { RunListEntry } from "../../types/events";
+import { lineage } from "../../domain/runList";
 import styles from "./RunBreadcrumb.module.css";
 
 /** Where this run sits: the run list, then each parent run down to this one. */
 export function RunBreadcrumb({ runId }: { runId: string }) {
   const list = useQuery(runListQuery).data;
-  const byId = new Map(list?.runs.map((r) => [r.runId, r]));
-  const chain: RunListEntry[] = [];
-  for (let entry = byId.get(runId); entry; entry = entry.parentRunId ? byId.get(entry.parentRunId) : undefined) {
-    chain.unshift(entry);
-  }
+  const chain = lineage(list?.runs ?? [], runId);
 
   return (
     <nav aria-label="Breadcrumb">

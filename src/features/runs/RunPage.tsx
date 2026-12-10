@@ -24,7 +24,7 @@ export function RunPage() {
           <div className={styles.page}>
             <RunBreadcrumb runId={t.view.runId} />
             <RunHeader tree={t} />
-            <EvalBanner workflow={t.view.workflow} version={t.view.version} />
+            <EvalBanner runId={t.view.runId} />
             <div className={styles.split}>
               <StepTable tree={t} />
               <SidePanel tree={t} />
