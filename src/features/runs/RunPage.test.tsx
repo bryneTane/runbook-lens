@@ -12,6 +12,9 @@ describe("run page", () => {
 
     expect(await screen.findByText("$0.8019")).toBeTruthy();
     expect(screen.getByText(/Includes 2 child runs/)).toBeTruthy();
+    const discrepancies = screen.getByRole("article", { name: "Amounts that did not match" });
+    expect(within(discrepancies).getByText("No, sent for review")).toBeTruthy();
+    expect(within(discrepancies).getByText(/Freight surcharge, September/)).toBeTruthy();
     const decision = screen.getByRole("article", { name: "Human decision" });
     expect(within(decision).getByText("post_matched_only")).toBeTruthy();
 
@@ -47,6 +50,9 @@ describe("run page", () => {
   it("warns that a green v8 run comes from a version that failed its evals", async () => {
     renderAt("/runs/run_fe5fca9bf5a7", <App />);
     const alert = await screen.findByRole("alert");
+    const discrepancies = screen.getByRole("article", { name: "Amounts that did not match" });
+    expect(within(discrepancies).getByText(/posted without asking anyone/)).toBeTruthy();
+    expect(within(discrepancies).getByText(/19.67% of the line/)).toBeTruthy();
     expect(alert.textContent).toMatch(/v8 failed its evals/);
     expect(alert.textContent).toMatch(/discrepancy_recall is 0, needs 1/);
   });

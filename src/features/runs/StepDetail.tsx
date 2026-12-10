@@ -71,6 +71,12 @@ export function StepDetail({ run, step, tree }: { run: RunView; step: Step; tree
       {step.attempts.length > 0 && (
         <section className={styles.block}>
           <h3>Attempts</h3>
+          {sameErrorEveryTime(step) && (
+            <p className={styles.error}>
+              Failed {step.attempts.length} times with the same error: retrying did not help, the cause is probably in
+              the input below.
+            </p>
+          )}
           <ol className={styles.attempts}>
             {step.attempts.map((attempt) => (
               <AttemptItem key={attempt.number} attempt={attempt} run={run} />
@@ -83,7 +89,7 @@ export function StepDetail({ run, step, tree }: { run: RunView; step: Step; tree
         <h3 id="detail-output">Output</h3>
         <DataView value={step.output} />
       </section>
-      <details className={styles.block}>
+      <details className={styles.block} open={step.status === "failed"}>
         <summary>Input</summary>
         <DataView value={step.input} />
       </details>
@@ -105,7 +111,9 @@ function AttemptItem({ attempt, run }: { attempt: Attempt; run: RunView }) {
       {attempt.error && (
         <p className={styles.error}>
           {attempt.error.type}: {attempt.error.message}
-          {attempt.error.retryable !== undefined && <> ({attempt.error.retryable ? "retryable" : "not retryable"})</>}
+          {attempt.error.retryable !== undefined && (
+            <> (marked {attempt.error.retryable ? "retryable" : "not retryable"} by the workflow)</>
+          )}
         </p>
       )}
       {agentRun && (
@@ -125,4 +133,9 @@ function AttemptItem({ attempt, run }: { attempt: Attempt; run: RunView }) {
       )}
     </li>
   );
+}
+
+function sameErrorEveryTime(step: Step) {
+  const types = step.attempts.map((a) => a.error?.type);
+  return step.status === "failed" && step.attempts.length > 1 && types.every((t) => t !== undefined && t === types[0]);
 }

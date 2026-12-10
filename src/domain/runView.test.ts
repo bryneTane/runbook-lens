@@ -48,3 +48,11 @@ describe("buildRunView", () => {
     expect(run.steps.filter(isTroubled).length).toBeGreaterThan(failed.length);
   });
 });
+
+describe("errors after a retry", () => {
+  it("clears the step's error once a later attempt succeeds, keeping it on the failed attempt", () => {
+    const post = buildRunView(recorded.v7).steps.at(-1);
+    expect(post?.error).toBeNull();
+    expect(post?.attempts[0]?.error?.type).toBe("LedgerUnavailable");
+  });
+});

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { durationMs, formatDuration, formatTime, formatUsd } from "../../domain/format";
 import { attention, flatten, totalCost, type RunTree } from "../../domain/runTree";
+import { DiscrepancyCard } from "./DiscrepancyCard";
 import { EvalBanner } from "../evals/EvalBanner";
 import { DataView } from "../../ui/DataView";
 import { StatusBadge } from "../../ui/StatusBadge";
@@ -38,6 +39,7 @@ export function RunSummary({ tree }: { tree: RunTree }) {
       <EvalBanner workflow={run.workflow} version={run.version} />
 
       <div className={styles.cards}>
+        <DiscrepancyCard tree={tree} />
         <article className={styles.card} aria-labelledby="attention-title">
           <h2 id="attention-title">Needs attention</h2>
           {a.failedSteps === 0 && a.retriedSteps === 0 ? (

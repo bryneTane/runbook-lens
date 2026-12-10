@@ -173,6 +173,8 @@ export function buildRunView(run: RunFile): RunView {
           step.status = "completed";
           step.endedAt = e.timestamp;
           step.output = e.output;
+          // Earlier attempts keep their own error; the step itself ended well.
+          step.error = null;
         } else {
           attempt.outcome = e.type === "step_failed" ? "failed" : "retried";
           attempt.error = e.error;
